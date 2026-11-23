@@ -14,8 +14,6 @@
 const FULL = [800, 1280, 1920, 2880];
 // Half-width / content images.
 const HALF = [640, 1080, 1600, 2160];
-// Home cards (420x540 desktop, up to ~680 wide on tablet).
-const CARD = [480, 960, 1440];
 
 export default {
   quality: 84, // WebP lossy quality (82–88 is visually lossless for most work)
@@ -25,9 +23,10 @@ export default {
     { src: 'shared/avatar.png', out: 'shared/avatar', widths: [96, 192] },
     { src: 'about/ufpe.png', out: 'about/ufpe', widths: [128] },
 
-    { src: 'home/termoli.png', out: 'home/termoli', widths: CARD },
-    { src: 'home/3d-scenes.jpg', out: 'home/3d-scenes', widths: CARD },
-    { src: 'home/acaso-employee.png', out: 'home/acaso-employee', widths: CARD },
+    // Home: full-screen covers (project icons are SVGs in /icons-src → sprite).
+    // Covers that aren't listed here reuse the project page's first image.
+    { src: 'home/acaso-employee.png', out: 'home/acaso-employee', widths: FULL },
+    // Not on the site for now: { src: 'home/3d-scenes.jpg', out: 'home/3d-scenes', widths: FULL },
 
     { src: 'termoli/01.png', out: 'termoli/01', widths: FULL },
     { src: 'termoli/02.png', out: 'termoli/02', widths: FULL },

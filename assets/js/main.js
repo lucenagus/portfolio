@@ -8,12 +8,6 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const isWeb = window.matchMedia('(min-width: 1200px)');
-
-  /* ---------- Header state on scroll ---------- */
-  const onScroll = () => root.classList.toggle('is-scrolled', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
   /* ---------- Fade media in when loaded ---------- */
   document.querySelectorAll('.fade-media').forEach((el) => {
@@ -54,49 +48,20 @@
   /* ---------- Smooth scroll (Lenis) ----------
      Same library and settings as the Framer "Smooth Scroll" component the
      original site used (intensity 10 → duration 1s, expo-out easing).
-     - Content pages: smooth vertical scroll of the window.
-     - Home on Web: the card strip scrolls horizontally with the same feel;
-       a vertical wheel anywhere on the page moves it sideways.
-     Off for prefers-reduced-motion; touch keeps native momentum. */
-  const work = document.querySelector('.work');
+     Off for prefers-reduced-motion and on the home page (it doesn't scroll);
+     touch keeps native momentum. */
   const LenisCtor = window.Lenis;
-  const smoothOK = typeof LenisCtor === 'function' && !reduceMotion;
-  const lenisOptions = {
-    duration: 1,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    autoRaf: true,
-  };
-  let pageLenis = null;
-  let workLenis = null;
-
-  if (smoothOK) {
-    const syncSmooth = () => {
-      const wantWork = Boolean(work) && isWeb.matches; // home strip on Web
-      if (wantWork && !workLenis) {
-        workLenis = new LenisCtor({
-          ...lenisOptions,
-          wrapper: work,
-          content: work,
-          eventsTarget: window,
-          orientation: 'horizontal',
-          gestureOrientation: 'both',
-        });
-      } else if (!wantWork && workLenis) {
-        workLenis.destroy();
-        workLenis = null;
-      }
-      if (!wantWork && !pageLenis) pageLenis = new LenisCtor(lenisOptions);
-      else if (wantWork && pageLenis) {
-        pageLenis.destroy();
-        pageLenis = null;
-      }
-    };
-    syncSmooth();
-    isWeb.addEventListener('change', syncSmooth);
+  const isHome = document.body.classList.contains('page-home');
+  if (typeof LenisCtor === 'function' && !reduceMotion && !isHome) {
+    new LenisCtor({
+      duration: 1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      autoRaf: true,
+    });
   }
 
-  /* ---------- Drag-to-scroll (+ plain wheel → horizontal fallback) ---------- */
-  function dragScroll(el, { wheel = false, onDragStart } = {}) {
+  /* ---------- Drag-to-scroll (mouse) ---------- */
+  function dragScroll(el) {
     let startX = 0;
     let startLeft = 0;
     let moved = false;
@@ -115,7 +80,6 @@
       if (!moved && Math.abs(dx) > 4) {
         moved = true;
         el.classList.add('is-dragging');
-        if (onDragStart) onDragStart();
         el.style.scrollSnapType = 'none';
       }
       if (moved) el.scrollLeft = startLeft - dx;
@@ -138,50 +102,11 @@
       },
       true
     );
-
-    if (wheel) {
-      let target = el.scrollLeft;
-      let raf = 0;
-      const step = () => {
-        const diff = target - el.scrollLeft;
-        if (Math.abs(diff) < 0.5) {
-          raf = 0;
-          return;
-        }
-        el.scrollLeft += reduceMotion ? diff : diff * 0.18;
-        raf = requestAnimationFrame(step);
-      };
-      el.addEventListener(
-        'wheel',
-        (e) => {
-          // Only when Lenis isn't driving the strip (e.g. reduced motion)
-          if (!isWeb.matches || workLenis) return;
-          // Trackpads already scroll horizontally; only remap mostly-vertical wheels
-          if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-            target = el.scrollLeft;
-            return;
-          }
-          e.preventDefault();
-          const max = el.scrollWidth - el.clientWidth;
-          if (!raf) target = el.scrollLeft;
-          target = Math.max(0, Math.min(max, target + e.deltaY));
-          if (!raf) raf = requestAnimationFrame(step);
-        },
-        { passive: false }
-      );
-    }
   }
-
-  if (work)
-    dragScroll(work, {
-      wheel: true,
-      // Cancel any running Lenis animation so it doesn't fight the drag
-      onDragStart: () => workLenis && workLenis.scrollTo(work.scrollLeft, { immediate: true, force: true }),
-    });
   document.querySelectorAll('[data-drag-scroll]').forEach((el) => dragScroll(el));
 
   /* ---------- Custom cursor (site-wide, mouse/trackpad only) ----------
-     States: default (dot) · link (bigger circle) · arrow (cards).
+     States: default (dot) · link (bigger circle) · arrow (unused for now).
      Users who prefer reduced motion keep the native cursor. */
   if (finePointer.matches && !reduceMotion) {
     const sprite = new URL('../icons/sprite.svg', SCRIPT_URL).href;
@@ -190,7 +115,7 @@
     cursor.setAttribute('aria-hidden', 'true');
     cursor.innerHTML =
       '<span class="cursor__dot"></span>' +
-      `<svg class="cursor__icon"><use href="${sprite}#arrow-right"></use></svg>`;
+      `<svg class="cursor__icon cursor__icon--arrow"><use href="${sprite}#arrow-right"></use></svg>`;
     document.body.appendChild(cursor);
     root.classList.add('has-cursor');
 
@@ -203,7 +128,7 @@
 
     const stateFor = (el) => {
       if (!el || !el.closest) return 'default';
-      if (el.closest('.card')) return 'arrow';
+      if (el.closest('button.project')) return 'default'; // no case study yet: not clickable
       if (el.closest(LINKS)) return 'link';
       return 'default';
     };
@@ -232,7 +157,6 @@
     // Content can move under a still pointer (wheel/scroll) — re-check what's below
     const recheck = () => setState(stateFor(document.elementFromPoint(x, y)));
     window.addEventListener('scroll', recheck, { passive: true });
-    if (work) work.addEventListener('scroll', recheck, { passive: true });
 
     window.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
     window.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
@@ -240,55 +164,270 @@
     document.documentElement.addEventListener('pointerenter', () => cursor.classList.add('is-active'));
   }
 
-  /* ---------- Work filter ---------- */
-  const filter = document.querySelector('.filter');
-  if (filter && work) {
-    const button = filter.querySelector('.filter__button');
-    const labelEl = filter.querySelector('.filter__current');
-    const menu = filter.querySelector('.filter__menu');
-    const options = [...menu.querySelectorAll('[role="menuitemradio"]')];
-    const cards = [...work.querySelectorAll('.card')];
+  /* ---------- Page transitions ----------
+     Defined in CSS (@view-transition). A transition that gets skipped (e.g. a
+     second click mid-animation) rejects its `ready` promise — that's fine. */
+  const quietTransition = (e) => {
+    if (e.viewTransition) e.viewTransition.ready.catch(() => {});
+  };
+  window.addEventListener('pageswap', quietTransition);
+  window.addEventListener('pagereveal', quietTransition);
 
-    const open = (state) => {
-      filter.classList.toggle('is-open', state);
-      button.setAttribute('aria-expanded', String(state));
-      if (state) (options.find((o) => o.getAttribute('aria-checked') === 'true') || options[0]).focus();
+  /* ---------- Projects bar ----------
+     Hover (or focus) a project icon: its name shows under the bar and, on the
+     home page, its cover fills the screen with an info card above the bars.
+     Mouse: icons magnify like a dock, neighbours grow a little too.
+     Touch: first tap previews, second tap opens. */
+  const header = document.querySelector('.site-header');
+  const bars = document.querySelector('.bars');
+  const projectsNav = document.querySelector('.projects');
+
+  if (header && bars && projectsNav) {
+    const items = [...projectsNav.querySelectorAll('.project')];
+    const siteNav = bars.querySelector('.nav');
+    const label = header.querySelector('.bars__label');
+    const index = (sel) =>
+      Object.fromEntries([...document.querySelectorAll(sel)].map((el) => [el.dataset.project, el]));
+    const covers = index('.cover');
+    const previews = index('.preview');
+    const nameOf = (item) => item.getAttribute('aria-label').replace(/\s*\(coming soon\)$/i, '');
+
+    let active = null;
+    let hovering = false;
+    let lastPointer = 'mouse';
+
+    const placeLabel = () => {
+      if (!active || !label) return;
+      const h = header.getBoundingClientRect();
+      const r = active.getBoundingClientRect(); // the link box; only its <img> is transformed
+      const bar = projectsNav.getBoundingClientRect();
+      const w = label.offsetWidth;
+      const edge = 16;
+      const x = Math.max(edge, Math.min(h.width - edge - w, r.left + r.width / 2 - h.left - w / 2));
+      const y = bar.bottom - h.top + 14;
+      label.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     };
 
-    const apply = (value) => {
-      options.forEach((o) => o.setAttribute('aria-checked', String(o.dataset.value === value)));
-      labelEl.textContent = options.find((o) => o.dataset.value === value).textContent;
-      cards.forEach((c) => {
-        const cats = (c.dataset.category || '').split(' ');
-        c.hidden = value !== 'all' && !cats.includes(value);
-      });
-      if (workLenis) {
-        workLenis.resize(); // strip width changed
-        workLenis.scrollTo(0);
-      } else {
-        work.scrollTo({ left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    // Info card (home): centred over the active icon, kept inside the screen
+    const previewsBox = document.querySelector('.previews');
+    const placePreview = (instant) => {
+      if (!previewsBox || !active) return;
+      const r = active.getBoundingClientRect();
+      const w = previewsBox.offsetWidth;
+      const vw = document.documentElement.clientWidth;
+      const edge = 16;
+      const left = Math.max(edge, Math.min(vw - edge - w, r.left + r.width / 2 - w / 2));
+      if (instant) previewsBox.style.transition = 'none';
+      previewsBox.style.transform = `translateX(${(left - (vw - w) / 2).toFixed(1)}px)`;
+      if (instant) {
+        void previewsBox.offsetWidth;
+        previewsBox.style.transition = '';
       }
-      if (pageLenis) pageLenis.resize();
     };
 
-    button.addEventListener('click', () => open(!filter.classList.contains('is-open')));
-    options.forEach((o) =>
-      o.addEventListener('click', () => {
-        apply(o.dataset.value);
-        open(false);
-        button.focus();
+    const showCover = (key) => {
+      Object.entries(covers).forEach(([k, el]) => {
+        const on = k === key;
+        el.classList.toggle('is-active', on);
+        const v = el.querySelector('video');
+        if (!v) return;
+        if (on && !reduceMotion) {
+          v.muted = true;
+          const p = v.play();
+          if (p && p.catch) p.catch(() => {});
+        } else if (!on && !v.paused) {
+          v.pause();
+        }
+      });
+    };
+
+    const setActive = (item) => {
+      if (item === active) return;
+      const wasActive = Boolean(active);
+      if (active) active.classList.remove('is-active');
+      active = item;
+      const key = item ? item.dataset.project : null;
+
+      if (item) {
+        item.classList.add('is-active');
+        if (label) {
+          const appearing = !label.classList.contains('is-visible');
+          label.textContent = nameOf(item);
+          if (appearing) label.style.transitionProperty = 'opacity, translate'; // appear in place
+          placeLabel();
+          if (appearing) {
+            void label.offsetWidth;
+            label.style.transitionProperty = '';
+          }
+          label.classList.add('is-visible');
+        }
+        placePreview(!wasActive);
+      } else if (label) {
+        label.classList.remove('is-visible');
+      }
+
+      Object.entries(previews).forEach(([k, el]) => el.classList.toggle('is-active', k === key));
+      showCover(key);
+    };
+
+    /* Dock magnification: each icon scales by its distance to the pointer
+       (gaussian falloff) and the row spreads so icons never overlap; the
+       bar's background grows with them. */
+    const dock = (() => {
+      if (!finePointer.matches || reduceMotion) return null;
+      projectsNav.classList.add('has-dock');
+      const imgs = items.map((it) => it.querySelector('svg'));
+      const n = items.length;
+      const cur = items.map(() => ({ s: 1, x: 0 }));
+      const MAX = 0.5;    // +50% for the icon right under the pointer
+      const SIGMA = 0.85; // falloff, in icon widths (neighbours get ~+18%)
+      let px = null;
+      let raf = 0;
+
+      const frame = () => {
+        const rects = items.map((it) => it.getBoundingClientRect());
+        const w = rects[0].width;
+        const centers = rects.map((r) => r.left + r.width / 2);
+        const pitch = n > 1 ? centers[1] - centers[0] : w;
+        const sig = w * SIGMA;
+        const ts = centers.map((c) =>
+          px === null ? 1 : 1 + MAX * Math.exp(-((px - c) ** 2) / (2 * sig * sig))
+        );
+        const grow = ts.map((s) => w * (s - 1));
+        // Keep the point under the cursor still: offset by how much growth lies left of it
+        let anchor = 0;
+        if (px !== null)
+          grow.forEach((g, j) => {
+            anchor += g * Math.min(1, Math.max(0, (px - (centers[j] - pitch / 2)) / pitch));
+          });
+        let acc = 0;
+        const tx = grow.map((g) => {
+          const v = acc + g / 2 - anchor;
+          acc += g;
+          return v;
+        });
+
+        let moving = false;
+        cur.forEach((c, i) => {
+          c.s += (ts[i] - c.s) * 0.2;
+          c.x += (tx[i] - c.x) * 0.2;
+          if (Math.abs(ts[i] - c.s) > 0.001 || Math.abs(tx[i] - c.x) > 0.05) moving = true;
+          else {
+            c.s = ts[i];
+            c.x = tx[i];
+          }
+          imgs[i].style.transform =
+            c.s === 1 && c.x === 0 ? '' : `translate3d(${c.x.toFixed(2)}px, 0, 0) scale(${c.s.toFixed(4)})`;
+        });
+
+        const l = Math.max(0, w * (cur[0].s - 1) / 2 - cur[0].x);
+        const r = Math.max(0, cur[n - 1].x + w * (cur[n - 1].s - 1) / 2);
+        const sameRow = siteNav && Math.abs(siteNav.offsetTop - projectsNav.offsetTop) < 4;
+        bars.style.setProperty('--ext-l', `${l.toFixed(2)}px`);
+        bars.style.setProperty('--ext-r', `${r.toFixed(2)}px`);
+        bars.style.setProperty('--nav-shift', sameRow ? `${l.toFixed(2)}px` : '0px');
+        raf = moving ? requestAnimationFrame(frame) : 0;
+      };
+      const kick = () => {
+        if (!raf) raf = requestAnimationFrame(frame);
+      };
+      return {
+        point(x) {
+          px = x;
+          kick();
+        },
+        focus(item) {
+          const r = item.getBoundingClientRect();
+          px = r.left + r.width / 2;
+          kick();
+        },
+      };
+    })();
+
+    const nearest = (x) => {
+      let best = null;
+      let bestD = Infinity;
+      items.forEach((it) => {
+        const r = it.getBoundingClientRect();
+        const d = Math.abs(x - (r.left + r.width / 2));
+        if (d < bestD) {
+          bestD = d;
+          best = it;
+        }
+      });
+      return best;
+    };
+
+    // Mouse: the whole bar is the hover target, so there are no dead gaps between icons
+    projectsNav.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      hovering = true;
+      setActive(nearest(e.clientX));
+      if (dock) dock.point(e.clientX);
+    });
+    projectsNav.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      hovering = false;
+      if (projectsNav.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) return;
+      setActive(null);
+      if (dock) dock.point(null);
+    });
+
+    // Touch: first tap previews, a second tap on the same icon opens it
+    document.addEventListener('pointerdown', (e) => {
+      lastPointer = e.pointerType;
+      if (e.pointerType !== 'mouse' && !projectsNav.contains(e.target)) setActive(null);
+    }, true);
+    items.forEach((it) =>
+      it.addEventListener('click', (e) => {
+        if (e.detail === 0 || lastPointer === 'mouse') return; // keyboard / mouse: follow the link
+        if (active !== it) {
+          e.preventDefault();
+          setActive(it);
+        }
       })
     );
-    menu.addEventListener('keydown', (e) => {
-      const i = options.indexOf(document.activeElement);
-      if (e.key === 'ArrowDown') { e.preventDefault(); options[(i + 1) % options.length].focus(); }
-      if (e.key === 'ArrowUp') { e.preventDefault(); options[(i - 1 + options.length) % options.length].focus(); }
+
+    // Keyboard
+    projectsNav.addEventListener('focusin', (e) => {
+      const it = e.target.closest('.project');
+      if (!it || !it.matches(':focus-visible')) return;
+      setActive(it);
+      if (dock) dock.focus(it);
+    });
+    projectsNav.addEventListener('focusout', (e) => {
+      if (projectsNav.contains(e.relatedTarget) || hovering) return;
+      setActive(null);
+      if (dock) dock.point(null);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && filter.classList.contains('is-open')) { open(false); button.focus(); }
+      if (e.key === 'Escape' && active) setActive(null);
     });
-    document.addEventListener('click', (e) => {
-      if (!filter.contains(e.target)) open(false);
+
+    window.addEventListener('resize', () => {
+      placeLabel();
+      placePreview(true);
+    });
+
+    /* Coming back to the home page from a case study: the case cover grows
+       back into the full-screen background, then fades out. */
+    window.addEventListener('pagereveal', (e) => {
+      if (!e.viewTransition || !Object.keys(covers).length) return;
+      const from = window.navigation && navigation.activation && navigation.activation.from;
+      const path = from && from.url ? new URL(from.url).pathname : '';
+      const key = Object.keys(covers).find((k) => path.includes(`/${k}/`));
+      if (!key) return;
+      if (!active) showCover(key);
+      e.viewTransition.finished.finally(() => {
+        if (!active) showCover(active ? active.dataset.project : null);
+      });
+    });
+    // Back/forward cache: don't come back with a stale hover state
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted && !hovering) {
+        setActive(null);
+        if (dock) dock.point(null);
+      }
     });
   }
 })();

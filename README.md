@@ -11,9 +11,9 @@ contact/index.html    Contact
 termoli/index.html    Case: Rebranding Termoli
 assets/
   css/style.css       Tokens, tipografia e breakpoints
-  js/main.js          Interações (smooth scroll, filtro, vídeos lazy, cursor)
+  js/main.js          Interações (barra de projetos, smooth scroll, vídeos lazy, cursor)
   js/vendor/          Bibliotecas de terceiros copiadas do npm (Lenis)
-  icons/sprite.svg    Ícones Phosphor (gerado)
+  icons/sprite.svg    Ícones Phosphor + ícones dos projetos (gerado; fontes em /icons-src)
   img/                Imagens otimizadas (WebP, várias larguras — gerado)
   video/              Vídeos otimizados (H.264 + poster — gerado)
   logos/              Logos SVG (colaborações e ferramentas)
@@ -41,11 +41,24 @@ CSS é mobile-first: estilos base = mobile, depois `@media (min-width: 810px)` e
   <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg>
   ```
 
+## Home e barras
+
+O cabeçalho de todas as páginas são duas barras: navegação (Work/About/Contact) e projetos (ícones).
+Na Home elas ficam no centro da tela; no hover de um ícone aparecem o nome embaixo, um card de
+informações acima e a capa do projeto em tela cheia, com efeito "dock" (o ícone e os vizinhos crescem).
+No toque, o primeiro toque mostra a prévia e o segundo abre.
+
+Ao clicar num projeto, a transição usa **View Transitions** entre páginas (Chrome/Edge/Safari 18+;
+o Firefox só navega normalmente): as barras sobem e a capa vira a imagem de topo da página do case.
+
+Para adicionar um projeto: ícone SVG de uma cor em `icons-src/project-<nome>.svg` + `npm run icons`,
+o ícone no cabeçalho das 4 páginas, e na Home um `.preview` e uma `.cover`.
+
 ## Smooth scroll
 
 Usa o [Lenis](https://github.com/darkroomengineering/lenis) — a mesma lib do componente "Smooth Scroll"
 do Framer — com as mesmas configurações (intensidade 10 → `duration: 1`, easing exponencial).
-Nas páginas internas suaviza a rolagem vertical; na Home (Web) controla a faixa horizontal de cards.
+Suaviza a rolagem vertical das páginas internas (a Home não rola).
 Fica desligado para quem ativa "reduzir movimento" no sistema e não altera o scroll por toque.
 O arquivo é servido localmente (`assets/js/vendor/lenis.min.js`); para atualizar:
 `npm update lenis && npm run vendor`.

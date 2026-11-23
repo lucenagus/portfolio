@@ -14,7 +14,7 @@
   <link rel="icon" href="../assets/img/favicon-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Sometype+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Sometype+Mono:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="../assets/js/vendor/lenis.min.js" defer></script>
@@ -24,14 +24,22 @@
   <a class="skip-link label" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a class="avatar" href="../" aria-label="Gustavo Lucena — home">
-      <img src="../assets/img/shared/avatar-96.webp" width="36" height="36" alt="">
-    </a>
-    <nav class="nav label" aria-label="Main">
-      <a href="../">Work</a>
-      <a href="./" aria-current="page">About</a>
-      <a href="../contact/">Contact</a>
-    </nav>
+    <div class="bars">
+      <nav class="nav bar label" aria-label="Main">
+        <a class="avatar" href="../" aria-label="Gustavo Lucena — home"><img src="../assets/img/shared/avatar-96.webp" width="36" height="36" alt=""></a>
+        <a href="../">Work</a>
+        <a href="./" aria-current="page">About</a>
+        <a href="../contact/">Contact</a>
+      </nav>
+      <nav class="projects bar" aria-label="Projects">
+        <button type="button" class="project" data-project="acaso" aria-label="Acaso Brand (coming soon)"><svg class="project__icon project__icon--acaso" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-acaso"></use></svg></button>
+        <button type="button" class="project" data-project="acaso-employee" aria-label="Acaso Employee Branding (coming soon)"><svg class="project__icon project__icon--acaso-employee" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-acaso-employee"></use></svg></button>
+        <button type="button" class="project" data-project="sprinter" aria-label="Sprinter (coming soon)"><svg class="project__icon project__icon--sprinter" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-sprinter"></use></svg></button>
+        <a class="project" href="../termoli/" data-project="termoli" aria-label="Rebranding Termoli"><svg class="project__icon project__icon--termoli" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-termoli"></use></svg></a>
+        <button type="button" class="project" data-project="unleash" aria-label="Unleash America 2026 Download by Acaso (coming soon)"><svg class="project__icon project__icon--unleash" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-unleash"></use></svg></button>
+      </nav>
+    </div>
+    <p class="bars__label" aria-hidden="true"></p>
   </header>
 
   <div class="about-hero media">
