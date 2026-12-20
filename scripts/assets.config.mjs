@@ -25,7 +25,9 @@ export default {
 
     // Home: full-screen covers (project icons are SVGs in /icons-src → sprite).
     // Covers that aren't listed here reuse the project page's first image.
-    { src: 'home/acaso-employee.png', out: 'home/acaso-employee', widths: FULL },
+    // On phones a 16:9 cover is shown at full screen height (≈1.8× the screen
+    // width, ×3 DPR), so it also gets the source's full 3840 width.
+    { src: 'home/acaso-employee.png', out: 'home/acaso-employee', widths: [...FULL, 3840] },
     // Not on the site for now: { src: 'home/3d-scenes.jpg', out: 'home/3d-scenes', widths: FULL },
 
     { src: 'termoli/01.png', out: 'termoli/01', widths: FULL },
@@ -45,8 +47,9 @@ export default {
   ],
 
   videos: [
-    { src: 'home/acaso.mp4', out: 'home/acaso', maxWidth: 700 },
-    { src: 'home/unleash.mp4', out: 'home/unleash', maxWidth: 700 },
+    // Full-screen covers (shown much larger than their 700px source): keep more detail
+    { src: 'home/acaso.mp4', out: 'home/acaso', maxWidth: 700, crf: 18 },
+    { src: 'home/unleash.mp4', out: 'home/unleash', maxWidth: 700, crf: 18 },
     { src: 'about/header.mp4', out: 'about/header', maxWidth: 1920 },
     { src: 'termoli/motion-1.mp4', out: 'termoli/motion-1', maxWidth: 720 },
     { src: 'termoli/motion-2.mp4', out: 'termoli/motion-2', maxWidth: 720 },

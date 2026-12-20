@@ -152,7 +152,7 @@ ul, ol { list-style: none; }
    other (see "Page transitions" at the end). */
 :root {
   --bar-pad: 4px;
-  --bar-h: 40px;
+  --bar-h: 44px;
   --icon: 30px;      /* icon size (height of the glyph box) */
   --icon-w: 22px;    /* hit box width: close to the glyph, so spacing reads even */
   --icon-gap: 4px;
@@ -216,7 +216,7 @@ html:active-view-transition .bars { view-transition-name: bars; }
   display: inline-flex;
   align-items: center;
   height: 100%;
-  padding: 0 5px;
+  padding: 0 12px;
   border-radius: var(--radius-pill);
   font-weight: 400;
   color: var(--muted);  /* current page and hover go full black */
@@ -418,10 +418,16 @@ html:active-view-transition .bars { view-transition-name: bars; }
   color: var(--muted);
 }
 .preview__cta { display: inline-flex; align-items: center; gap: 6px; color: var(--fg); }
-.hint-touch { display: none; }
+.hint-touch,
+.hint-carousel { display: none; }
 @media (hover: none) {
   .hint-hover { display: none; }
   .hint-touch { display: inline; }
+}
+@media (max-width: 809.98px) {
+  .hint-hover,
+  .hint-touch { display: none; }
+  .hint-carousel { display: inline; }
 }
 
 /* Full-screen covers */
@@ -461,6 +467,101 @@ html:active-view-transition .bars { view-transition-name: bars; }
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
   }
+}
+
+/* Projects scroller: only does something on the mobile home (below) */
+.projects-scroller { display: contents; }
+.projects-lead,
+.swipe-hint { display: none; }
+
+/* Mobile home: site nav pinned to the top as a top menu; the projects bar
+   sits big in the middle and scrolls sideways, snapping each icon to the
+   centre. The centred icon is the one in focus (cover, name and card). */
+@media (max-width: 809.98px) {
+  .page-home .site-header { padding-inline: 0; }
+  .page-home .bars { display: contents; }
+  .page-home .nav { grid-area: 1 / 1; align-self: start; z-index: 2; }
+  /* The scroller fills the whole screen, so a swipe anywhere moves the bar */
+  .page-home .projects-scroller {
+    --bar-h: 72px;
+    --bar-pad: 8px;
+    --icon: 56px;
+    --icon-w: 56px;
+    --icon-gap: 10px;
+    --projects-pad: 8px;
+    grid-area: 1 / 1 / 4 / 2;  /* all three rows */
+    place-self: stretch;
+    margin-block: -20px;       /* …and the header's top/bottom padding too */
+    display: flex;
+    align-items: center;
+    padding: 0 calc(50% - var(--projects-pad) - var(--icon-w) / 2) 0 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .page-home .projects-scroller::-webkit-scrollbar { display: none; }
+  /* Room before the bar: the first state has it parked on the right, nothing selected */
+  .page-home .projects-lead {
+    display: block;
+    flex: none;
+    width: 58vw;
+    scroll-snap-align: start;
+  }
+  .page-home .projects { flex: none; }
+  .page-home .project { scroll-snap-align: center; scroll-snap-stop: always; }
+  .page-home .project__icon { transform-origin: 50% 50%; transition: none; }
+  .page-home .previews {
+    grid-area: 3 / 1;
+    width: calc(100% - 2 * var(--gutter));
+    margin-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .page-home .preview { padding: 18px 20px 16px; }
+  .page-home .preview__desc { display: none; } /* mobile card: meta, tags and CTA only */
+
+  /* Swipe hint: a hand on the bar, pivoting on its wrist from right to left
+     while it slides the same way; fades out, fades back in at the start */
+  .page-home .swipe-hint {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px; /* centred on the bar's height */
+    color: var(--subtle);    /* same grey as the idle project icons */
+    pointer-events: none;
+  }
+  .swipe-hint__hand {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform-origin: 50% 100%; /* pivot at the bottom of the hand */
+    filter: drop-shadow(0 0 1.5px var(--bg)) drop-shadow(0 0 1.5px var(--bg));
+  }
+  /* Runs whenever the bar is parked at its first state (restarts each time) */
+  .page-home .site-header.is-intro .swipe-hint__hand {
+    animation: swipe-hint 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.3s infinite;
+  }
+  @keyframes swipe-hint {
+    /* stays left of the parked bar */
+    0%   { opacity: 0; transform: translateX(-14px) rotate(22deg); }
+    14%  { opacity: 1; transform: translateX(-14px) rotate(22deg); }
+    66%  { opacity: 1; transform: translateX(-118px) rotate(-22deg); }
+    82%  { opacity: 0; transform: translateX(-118px) rotate(-22deg); }
+    100% { opacity: 0; transform: translateX(-118px) rotate(-22deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* still shown, just doesn't move */
+    .page-home .site-header.is-intro .swipe-hint__hand { animation: none; opacity: 1; }
+  }
+
+  /* Every page but the home: just the site nav on top, no projects bar */
+  body:not(.page-home) .projects { display: none; }
 }
 
 /* ==========================================================================
@@ -817,6 +918,16 @@ html.lenis body { height: auto; }
 ::view-transition-new(root) { animation: vt-in 0.8s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
+
+/* Mobile: the two bars live apart on the home page, so each gets its own name */
+@media (max-width: 809.98px) {
+  html:active-view-transition .bars { view-transition-name: none; }
+  html:active-view-transition .nav { view-transition-name: nav; }
+  html:active-view-transition .projects { view-transition-name: projects; }
+  ::view-transition-old(projects):only-child { animation: vt-out 0.4s var(--ease-out) both; }
+  ::view-transition-new(projects):only-child { animation: vt-fade-in 0.6s 0.5s var(--ease-out) both; }
+}
+@keyframes vt-fade-in { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }

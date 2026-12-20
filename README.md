@@ -48,6 +48,13 @@ Na Home elas ficam no centro da tela; no hover de um ícone aparecem o nome emba
 informações acima e a capa do projeto em tela cheia, com efeito "dock" (o ícone e os vizinhos crescem).
 No toque, o primeiro toque mostra a prévia e o segundo abre.
 
+No mobile (< 810px) a Home muda: a navegação fica fixa no topo e a barra de projetos fica maior no
+meio da tela, como um carrossel com rolagem lateral e snap (o swipe funciona em qualquer área livre da tela). Ela começa estacionada à direita, sem
+projeto selecionado, com uma mão animada (ícone `hand-pointing`, embutido no HTML) indicando o swipe
+— sempre que a barra volta a esse ponto, inclusive ao voltar de um case. O ícone centralizado
+é o ativo (capa, nome e card embaixo); tocar em outro o centraliza, e tocar no centralizado abre o case.
+Nas outras páginas (cases, About, Contact), no mobile, só a navegação aparece (a barra de projetos some).
+
 Ao clicar num projeto, a transição usa **View Transitions** entre páginas (Chrome/Edge/Safari 18+;
 o Firefox só navega normalmente): as barras sobem e a capa vira a imagem de topo da página do case.
 

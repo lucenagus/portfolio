@@ -177,7 +177,9 @@
      Hover (or focus) a project icon: its name shows under the bar and, on the
      home page, its cover fills the screen with an info card above the bars.
      Mouse: icons magnify like a dock, neighbours grow a little too.
-     Touch: first tap previews, second tap opens. */
+     Touch: first tap previews, second tap opens.
+     Mobile home: the bar is a sideways carousel instead; the icon snapped to
+     the centre is the one in focus, tapping another one centres it. */
   const header = document.querySelector('.site-header');
   const bars = document.querySelector('.bars');
   const projectsNav = document.querySelector('.projects');
@@ -196,6 +198,10 @@
     let hovering = false;
     let lastPointer = 'mouse';
 
+    const scroller = header.querySelector('.projects-scroller');
+    const carouselMQ = window.matchMedia('(max-width: 809.98px)');
+    const isCarousel = () => Boolean(scroller) && carouselMQ.matches;
+
     const placeLabel = () => {
       if (!active || !label) return;
       const h = header.getBoundingClientRect();
@@ -212,6 +218,10 @@
     const previewsBox = document.querySelector('.previews');
     const placePreview = (instant) => {
       if (!previewsBox || !active) return;
+      if (isCarousel()) {
+        previewsBox.style.transform = ''; // full width at the bottom
+        return;
+      }
       const r = active.getBoundingClientRect();
       const w = previewsBox.offsetWidth;
       const vw = document.documentElement.clientWidth;
@@ -285,6 +295,13 @@
       let raf = 0;
 
       const frame = () => {
+        if (isCarousel()) {
+          // the carousel owns the icons now
+          cur.forEach((c) => Object.assign(c, { s: 1, x: 0 }));
+          ['--ext-l', '--ext-r', '--nav-shift'].forEach((v) => bars.style.setProperty(v, '0px'));
+          raf = 0;
+          return;
+        }
         const rects = items.map((it) => it.getBoundingClientRect());
         const w = rects[0].width;
         const centers = rects.map((r) => r.left + r.width / 2);
@@ -344,6 +361,87 @@
       };
     })();
 
+    /* Mobile home carousel: native scroll + snap; icons swell as they near
+       the centre (magnetic), and whichever is closest becomes active. */
+    const carousel = (() => {
+      if (!scroller) return null;
+      const imgs = items.map((it) => it.querySelector('svg'));
+      let raf = 0;
+      const centerOf = (el) => {
+        const r = el.getBoundingClientRect();
+        return r.left + r.width / 2;
+      };
+      const mid = () => centerOf(scroller);
+      // First state: bar parked on the right, nothing selected, swipe hint
+      // showing. Back at that spot later, the hint plays again. A scroll the
+      // browser makes on its own (restoring an old position) is undone.
+      let touched = false;
+      const touch = () => { touched = true; };
+      ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach((t) =>
+        scroller.addEventListener(t, touch, { passive: true })
+      );
+      const frame = () => {
+        raf = 0;
+        if (!isCarousel()) return;
+        if (!touched && scroller.scrollLeft > 8) scroller.scrollLeft = 0;
+        header.classList.toggle('is-intro', scroller.scrollLeft <= 8);
+        const m = mid();
+        const pitch = items.length > 1 ? centerOf(items[1]) - centerOf(items[0]) : 1;
+        let best = null;
+        let bestD = Infinity;
+        items.forEach((it, i) => {
+          const d = (centerOf(it) - m) / pitch;
+          if (Math.abs(d) < bestD) {
+            bestD = Math.abs(d);
+            best = it;
+          }
+          const sc = reduceMotion ? 1 : 1 + 0.42 * Math.exp(-(d * d) / (2 * 0.5 * 0.5));
+          imgs[i].style.transform = sc > 1.001 ? `scale(${sc.toFixed(4)})` : '';
+        });
+        if (bestD > 0.5) best = null; // between the parked start and the first icon
+        if (best !== active) setActive(best);
+        else placeLabel(); // keep the name under the icon as it glides
+      };
+      scroller.addEventListener('scroll', () => {
+        if (!raf) raf = requestAnimationFrame(frame);
+      }, { passive: true });
+      return {
+        center(item, smooth) {
+          touched = true;
+          const left = scroller.scrollLeft + centerOf(item) - mid();
+          scroller.scrollTo({ left, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+          if (!smooth) frame();
+        },
+        update: frame,
+        park() {
+          touched = false;
+          scroller.scrollLeft = 0;
+          frame();
+        },
+        reset() {
+          imgs.forEach((img) => { img.style.transform = ''; });
+          header.classList.remove('is-intro');
+        },
+      };
+    })();
+
+    // Every visit (coming back from a case study too) starts parked, with the hint
+    const enterCarousel = () => {
+      if (!carousel || !isCarousel()) return;
+      setActive(null);
+      carousel.park();
+    };
+    enterCarousel();
+    carouselMQ.addEventListener('change', () => {
+      if (!carousel) return;
+      if (isCarousel()) {
+        enterCarousel();
+      } else {
+        carousel.reset();
+        setActive(null);
+      }
+    });
+
     const nearest = (x) => {
       let best = null;
       let bestD = Infinity;
@@ -360,13 +458,13 @@
 
     // Mouse: the whole bar is the hover target, so there are no dead gaps between icons
     projectsNav.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse' || isCarousel()) return;
       hovering = true;
       setActive(nearest(e.clientX));
       if (dock) dock.point(e.clientX);
     });
     projectsNav.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse' || isCarousel()) return;
       hovering = false;
       if (projectsNav.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) return;
       setActive(null);
@@ -376,10 +474,18 @@
     // Touch: first tap previews, a second tap on the same icon opens it
     document.addEventListener('pointerdown', (e) => {
       lastPointer = e.pointerType;
-      if (e.pointerType !== 'mouse' && !projectsNav.contains(e.target)) setActive(null);
+      if (e.pointerType !== 'mouse' && !isCarousel() && !projectsNav.contains(e.target)) setActive(null);
     }, true);
     items.forEach((it) =>
       it.addEventListener('click', (e) => {
+        if (isCarousel()) {
+          // off-centre icon: bring it to the centre; the centred one opens
+          if (active !== it) {
+            e.preventDefault();
+            carousel.center(it, true);
+          }
+          return;
+        }
         if (e.detail === 0 || lastPointer === 'mouse') return; // keyboard / mouse: follow the link
         if (active !== it) {
           e.preventDefault();
@@ -392,19 +498,24 @@
     projectsNav.addEventListener('focusin', (e) => {
       const it = e.target.closest('.project');
       if (!it || !it.matches(':focus-visible')) return;
+      if (isCarousel()) {
+        carousel.center(it, true);
+        return;
+      }
       setActive(it);
       if (dock) dock.focus(it);
     });
     projectsNav.addEventListener('focusout', (e) => {
-      if (projectsNav.contains(e.relatedTarget) || hovering) return;
+      if (projectsNav.contains(e.relatedTarget) || hovering || isCarousel()) return;
       setActive(null);
       if (dock) dock.point(null);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && active) setActive(null);
+      if (e.key === 'Escape' && active && !isCarousel()) setActive(null);
     });
 
     window.addEventListener('resize', () => {
+      if (isCarousel() && active) carousel.center(active, false);
       placeLabel();
       placePreview(true);
     });
@@ -424,7 +535,9 @@
     });
     // Back/forward cache: don't come back with a stale hover state
     window.addEventListener('pageshow', (e) => {
-      if (e.persisted && !hovering) {
+      if (e.persisted && isCarousel()) {
+        enterCarousel();
+      } else if (e.persisted && !hovering) {
         setActive(null);
         if (dock) dock.point(null);
       }

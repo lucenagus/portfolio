@@ -28,7 +28,7 @@
       <article class="preview" id="preview-termoli" data-project="termoli">
         <p class="preview__meta meta"><span>Termoli</span><span aria-hidden="true">•</span><span>2025</span></p>
         <p class="preview__desc">A brand new identity for a coastal town in southern Italy with deep cultural roots and a strong connection to the Adriatic Sea. This place branding project was developed as a submission for the “Rebranding Termoli” international competition.</p>
-        <p class="preview__foot label"><span class="preview__tags">Branding</span><span class="preview__cta"><span class="hint-hover">View case</span><span class="hint-touch">Tap again to open</span> <svg class="icon icon--xs" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"></use></svg></span></p>
+        <p class="preview__foot label"><span class="preview__tags">Branding</span><span class="preview__cta"><span class="hint-hover">View case</span><span class="hint-touch">Tap again to open</span><span class="hint-carousel">Tap to open</span> <svg class="icon icon--xs" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-right"></use></svg></span></p>
       </article>
       <article class="preview" id="preview-acaso-employee" data-project="acaso-employee">
         <p class="preview__meta meta"><span>Recife</span><span aria-hidden="true">•</span><span>2025</span></p>
@@ -58,6 +58,8 @@
         <a href="about/">About</a>
         <a href="contact/">Contact</a>
       </nav>
+      <div class="projects-scroller">
+        <span class="projects-lead" aria-hidden="true"></span>
       <nav class="projects bar" aria-label="Projects">
         <button type="button" class="project" data-project="acaso" aria-label="Acaso Brand (coming soon)" aria-describedby="preview-acaso"><svg class="project__icon project__icon--acaso" aria-hidden="true"><use href="assets/icons/sprite.svg#project-acaso"></use></svg></button>
         <button type="button" class="project" data-project="acaso-employee" aria-label="Acaso Employee Branding (coming soon)" aria-describedby="preview-acaso-employee"><svg class="project__icon project__icon--acaso-employee" aria-hidden="true"><use href="assets/icons/sprite.svg#project-acaso-employee"></use></svg></button>
@@ -65,21 +67,25 @@
         <a class="project" href="termoli/" data-project="termoli" aria-label="Rebranding Termoli" aria-describedby="preview-termoli"><svg class="project__icon project__icon--termoli" aria-hidden="true"><use href="assets/icons/sprite.svg#project-termoli"></use></svg></a>
         <button type="button" class="project" data-project="unleash" aria-label="Unleash America 2026 Download by Acaso (coming soon)" aria-describedby="preview-unleash"><svg class="project__icon project__icon--unleash" aria-hidden="true"><use href="assets/icons/sprite.svg#project-unleash"></use></svg></button>
       </nav>
+      </div>
     </div>
     <p class="bars__label" aria-hidden="true"></p>
+    <!-- Mobile: swipe hint over the projects bar until it is first moved -->
+    <div class="swipe-hint" aria-hidden="true"><svg class="swipe-hint__hand" viewBox="0 0 256 256" fill="currentColor"><path d="M196,88a27.86,27.86,0,0,0-13.35,3.39A28,28,0,0,0,144,74.7V44a28,28,0,0,0-56,0v80l-3.82-6.13A28,28,0,0,0,35.73,146l4.67,8.23C74.81,214.89,89.05,240,136,240a88.1,88.1,0,0,0,88-88V116A28,28,0,0,0,196,88Zm12,64a72.08,72.08,0,0,1-72,72c-37.63,0-47.84-18-81.68-77.68l-4.69-8.27,0-.05A12,12,0,0,1,54,121.61a11.88,11.88,0,0,1,6-1.6,12,12,0,0,1,10.41,6,1.76,1.76,0,0,0,.14.23l18.67,30A8,8,0,0,0,104,152V44a12,12,0,0,1,24,0v68a8,8,0,0,0,16,0V100a12,12,0,0,1,24,0v20a8,8,0,0,0,16,0v-4a12,12,0,0,1,24,0Z"/></svg></div>
   </header>
 
-  <!-- Full-screen project covers, shown while a project icon is hovered -->
+  <!-- Full-screen project covers, shown while a project icon is hovered.
+       16:9 images fill the screen height on taller screens (phones): sizes says so -->
   <div class="covers" aria-hidden="true">
     <div class="cover" data-project="termoli">
       <img src="assets/img/termoli/01-1920.webp"
            srcset="assets/img/termoli/01-800.webp 800w, assets/img/termoli/01-1280.webp 1280w, assets/img/termoli/01-1920.webp 1920w, assets/img/termoli/01-2880.webp 2880w"
-           sizes="100vw" width="2880" height="1620" alt="" decoding="async" fetchpriority="low">
+           sizes="(max-aspect-ratio: 16/9) 177.78vh, 100vw" width="2880" height="1620" alt="" decoding="async" fetchpriority="low">
     </div>
     <div class="cover" data-project="acaso-employee">
       <img src="assets/img/home/acaso-employee-1920.webp"
-           srcset="assets/img/home/acaso-employee-800.webp 800w, assets/img/home/acaso-employee-1280.webp 1280w, assets/img/home/acaso-employee-1920.webp 1920w, assets/img/home/acaso-employee-2880.webp 2880w"
-           sizes="100vw" width="2880" height="1620" alt="" decoding="async" fetchpriority="low">
+           srcset="assets/img/home/acaso-employee-800.webp 800w, assets/img/home/acaso-employee-1280.webp 1280w, assets/img/home/acaso-employee-1920.webp 1920w, assets/img/home/acaso-employee-2880.webp 2880w, assets/img/home/acaso-employee-3840.webp 3840w"
+           sizes="(max-aspect-ratio: 16/9) 177.78vh, 100vw" width="3840" height="2160" alt="" decoding="async" fetchpriority="low">
     </div>
     <!-- Portrait videos sit centred on their own edge colour, so they never get upscaled -->
     <div class="cover cover--contain" data-project="unleash" style="--cover-bg:#0b0607">
