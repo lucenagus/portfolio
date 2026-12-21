@@ -68,7 +68,7 @@ async function optimizeImage({ src, out, widths, mode = 'auto', quality = config
   return { src, kind: useLossless ? 'lossless' : `q${quality}`, widths: targets, size: total };
 }
 
-async function optimizeVideo({ src, out, maxWidth, crf = config.videoCrf }) {
+async function optimizeVideo({ src, out, maxWidth, crf = config.videoCrf, audio = false }) {
   const srcPath = path.join(SRC, src);
   const mp4 = path.join(OUT, 'video', `${out}.mp4`);
   const poster = path.join(OUT, 'video', `${out}-poster.webp`);
@@ -78,7 +78,8 @@ async function optimizeVideo({ src, out, maxWidth, crf = config.videoCrf }) {
   const scale = `scale='min(iw,${maxWidth})':-2:flags=lanczos`;
   await run(ffmpegPath, [
     '-y', '-v', 'error', '-i', srcPath,
-    '-an', // portfolio loops are muted; dropping audio saves space
+    // most loops are muted, so audio is dropped; `audio: true` keeps it (AAC 128k)
+    ...(audio ? ['-c:a', 'aac', '-b:a', '128k'] : ['-an']),
     '-vf', scale,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf),
     '-profile:v', 'high', '-pix_fmt', 'yuv420p',

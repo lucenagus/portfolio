@@ -209,7 +209,8 @@ html:active-view-transition .bars { view-transition-name: bars; }
 
 /* Site nav */
 .nav {
-  gap: 2px;
+  --nav-gap: 2px;
+  gap: var(--nav-gap);
   transform: translateX(calc(-1 * var(--nav-shift)));
 }
 .nav a {
@@ -235,12 +236,24 @@ html:active-view-transition .bars { view-transition-name: bars; }
 }
 .nav a.avatar:hover { transform: scale(1.06); }
 .nav a.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* About: the avatar leaves the bar and becomes the big photo at the top of the
+   page. Its slot opens as the photo scrolls back into the bar (--dock 0 → 1,
+   set by JS); the bar's own picture shows only once the photo has landed. */
+.page-about .nav a.avatar {
+  --dock: 0;
+  width: calc((var(--bar-h) - 2 * var(--bar-pad)) * var(--dock));
+  margin-right: calc(2px * var(--dock) - var(--nav-gap) * (1 - var(--dock)));
+}
+.page-about .nav a.avatar img { opacity: 0; }
+.page-about.avatar-docked .nav a.avatar img { opacity: 1; }
+.page-about.avatar-docked .bio__photo { visibility: hidden; }
 .nav a:hover,
 .nav a[aria-current="page"] { color: var(--fg); }
 .nav a[aria-current="page"] { font-weight: 600; } /* monospace: no width shift */
 @media (min-width: 810px) {
   .bars { gap: 8px; }
-  .nav { gap: 4px; }
+  .nav { --nav-gap: 4px; }
   .nav a { padding: 0 18px; }
 }
 
@@ -520,6 +533,8 @@ html:active-view-transition .bars { view-transition-name: bars; }
   }
   .page-home .preview { padding: 18px 20px 16px; }
   .page-home .preview__desc { display: none; } /* mobile card: meta, tags and CTA only */
+  /* Tapping the card = tapping the centred icon (opens the case) */
+  .page-home .preview.is-active { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
   /* Swipe hint: a hand on the bar, pivoting on its wrist from right to left
      while it slides the same way; fades out, fades back in at the start */
@@ -567,11 +582,6 @@ html:active-view-transition .bars { view-transition-name: bars; }
 /* ==========================================================================
    ABOUT
    ========================================================================== */
-.about-hero {
-  height: 200px;
-  background: #0d3a6b;
-}
-.about-hero video { width: 100%; height: 100%; object-fit: cover; }
 
 .column {
   width: 100%;
@@ -580,10 +590,21 @@ html:active-view-transition .bars { view-transition-name: bars; }
   padding: 0 var(--gutter);
 }
 
-.about-main { padding-top: 40px; padding-bottom: var(--space-block); }
+.about-main { padding-top: 120px; padding-bottom: var(--space-block); }
 .about-main .column > section + section { margin-top: var(--space-block); }
 
 .bio { display: grid; gap: 20px; }
+.bio__photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+  position: relative;
+  z-index: 60;           /* flies over the fixed bar on its way into it */
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
 .bio__intro .lead:first-child { font-weight: 500; }
 
 .edu { display: grid; gap: 10px; margin-top: 16px; }
@@ -596,7 +617,8 @@ html:active-view-transition .bars { view-transition-name: bars; }
   background: var(--surface);
 }
 .edu__icon { width: 42px; height: 42px; display: grid; place-items: center; flex: none; }
-.edu__icon img { width: 42px; height: 42px; object-fit: contain; }
+/* Logo tinted to the text colour, matching the medal icon */
+.edu__icon img { width: 42px; height: 42px; object-fit: contain; filter: brightness(0); }
 .edu__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .edu__row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .edu__name { font-size: 14px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
@@ -628,7 +650,8 @@ html:active-view-transition .bars { view-transition-name: bars; }
   border-radius: var(--radius-lg);
   scroll-snap-align: start;
 }
-.collab__item img { width: auto; height: auto; max-width: 60%; }
+/* Logos fill 60% of the card; tall or compact marks get a smaller share (--logo-w) */
+.collab__item img { width: auto; height: auto; max-width: var(--logo-w, 60%); }
 
 /* Skills grid */
 .tools { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -653,13 +676,9 @@ html:active-view-transition .bars { view-transition-name: bars; }
   .tools { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 810px) {
-  .about-hero { height: 260px; }
-  .about-main { padding-top: 48px; }
+  .about-main { padding-top: 132px; }
   .collab { margin: 0; padding: 0; scroll-padding: 0; }
   .collab__item { width: calc((100% - 8px) / 2.2); }
-}
-@media (min-width: 1200px) {
-  .about-hero { height: 300px; }
 }
 
 /* ==========================================================================
@@ -720,6 +739,10 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
   transition: opacity 0.2s;
 }
 .case-intro__meta a:hover { opacity: 0.6; }
+/* Mobile: just the link (place and year are in the overview below) */
+@media (max-width: 809.98px) {
+  .case-intro__meta span { display: none; }
+}
 
 .case-hero { margin-top: var(--space-block); }
 
@@ -777,7 +800,7 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
 
 /* Motion trio */
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.trio video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--surface); }
+.trio video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--surface); border-radius: 12px; }
 
 /* Statement + vertical video */
 .statement { display: grid; gap: 40px; }
@@ -787,7 +810,31 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
   font-weight: 500;
   letter-spacing: -0.02em;
 }
-.statement video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #2b2b2b; }
+.statement__media { position: relative; }
+.statement video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #2b2b2b; border-radius: 12px; }
+
+/* Sound on/off over a video */
+.sound-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--inverse-fg);
+  background: rgba(5, 5, 5, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background 0.2s, transform 0.3s var(--ease-out);
+}
+.sound-toggle:hover { background: rgba(5, 5, 5, 0.65); }
+.sound-toggle:active { transform: scale(0.92); }
+.sound-toggle > svg { grid-area: 1 / 1; }
+.sound-toggle__on,
+.sound-toggle[aria-pressed="true"] .sound-toggle__off { display: none; }
+.sound-toggle[aria-pressed="true"] .sound-toggle__on { display: block; }
 
 .case-end { margin-top: var(--space-block); }
 
@@ -798,7 +845,7 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
   .trio { gap: 20px; }
   .value { grid-template-columns: 1fr 1fr; gap: 24px; }
   .statement { grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; }
-  .statement video { max-width: 456px; justify-self: end; }
+  .statement__media { width: 100%; max-width: 456px; justify-self: end; }
 }
 
 /* --- Web: 12-column grid, 108px margins at 1440 --- */
@@ -812,7 +859,6 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
     gap: 24px clamp(40px, 7vw, 100px);
     align-items: start;
   }
-  .overview__aside { position: sticky; top: 100px; }
   .content-col { margin-left: auto; max-width: 800px; }
 }
 
@@ -900,6 +946,26 @@ html.lenis body { height: auto; }
 @view-transition { navigation: auto; }
 
 .case-hero img { view-transition-name: cover; }
+
+/* The avatar travels between pages on its own. On About it's the big photo
+   until that photo has docked back into the bar. */
+html:active-view-transition .nav a.avatar { view-transition-name: avatar; }
+/* Each nav link travels on its own, so when the bar changes width the words
+   glide to their new place instead of cross-fading inside the bar snapshot */
+html:active-view-transition .nav a:nth-child(2) { view-transition-name: nav-link-1; }
+html:active-view-transition .nav a:nth-child(3) { view-transition-name: nav-link-2; }
+html:active-view-transition .nav a:nth-child(4) { view-transition-name: nav-link-3; }
+/* Same for the project icons (≥810px: on mobile the projects bar only exists
+   on the home page and fades as a whole) */
+@media (min-width: 810px) {
+  html:active-view-transition .project[data-project="acaso"] { view-transition-name: project-acaso; }
+  html:active-view-transition .project[data-project="acaso-employee"] { view-transition-name: project-acaso-employee; }
+  html:active-view-transition .project[data-project="sprinter"] { view-transition-name: project-sprinter; }
+  html:active-view-transition .project[data-project="termoli"] { view-transition-name: project-termoli; }
+  html:active-view-transition .project[data-project="unleash"] { view-transition-name: project-unleash; }
+}
+html:active-view-transition .page-about:not(.avatar-docked) .nav a.avatar { view-transition-name: none; }
+html:active-view-transition .page-about:not(.avatar-docked) .bio__photo { view-transition-name: avatar; }
 
 ::view-transition-group(*) {
   animation-duration: 1.1s;

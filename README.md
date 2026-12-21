@@ -58,6 +58,10 @@ Nas outras páginas (cases, About, Contact), no mobile, só a navegação aparec
 Ao clicar num projeto, a transição usa **View Transitions** entre páginas (Chrome/Edge/Safari 18+;
 o Firefox só navega normalmente): as barras sobem e a capa vira a imagem de topo da página do case.
 
+No About, o avatar sai da barra e vira a foto grande do topo (mesma transição entre páginas). Ao rolar,
+a foto encolhe e volta para o espaço do avatar na barra, que reabre; no topo ela sai de novo
+(`main.js`, bloco "About: the photo docks into the bar").
+
 Para adicionar um projeto: ícone SVG de uma cor em `icons-src/project-<nome>.svg` + `npm run icons`,
 o ícone no cabeçalho das 4 páginas, e na Home um `.preview` e uma `.cover`.
 

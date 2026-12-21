@@ -50,11 +50,10 @@ export default {
     // Full-screen covers (shown much larger than their 700px source): keep more detail
     { src: 'home/acaso.mp4', out: 'home/acaso', maxWidth: 700, crf: 18 },
     { src: 'home/unleash.mp4', out: 'home/unleash', maxWidth: 700, crf: 18 },
-    { src: 'about/header.mp4', out: 'about/header', maxWidth: 1920 },
     { src: 'termoli/motion-1.mp4', out: 'termoli/motion-1', maxWidth: 720 },
     { src: 'termoli/motion-2.mp4', out: 'termoli/motion-2', maxWidth: 720 },
     { src: 'termoli/motion-3.mp4', out: 'termoli/motion-3', maxWidth: 720 },
-    { src: 'termoli/vertical.mp4', out: 'termoli/vertical', maxWidth: 720 },
+    { src: 'termoli/vertical.mp4', out: 'termoli/vertical', maxWidth: 720, audio: true }, // has a sound toggle
   ],
 
   copy: [

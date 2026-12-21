@@ -25,6 +25,8 @@ const ICONS = [
   'envelope-simple',
   'copy',
   'check',
+  'speaker-high',
+  'speaker-slash',
 ];
 
 const symbols = [];

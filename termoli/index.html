@@ -245,9 +245,15 @@
     <!-- Statement -->
     <section class="wrap case-section statement">
       <p class="statement__title">Nostro<br>comune<br>di Termoli</p>
-      <video data-autoplay muted loop playsinline preload="none" width="720" height="1280"
-             poster="../assets/video/termoli/vertical-poster.webp" src="../assets/video/termoli/vertical.mp4"
-             aria-label="Animated “Nostro comune di Termoli” arch"></video>
+      <div class="statement__media">
+        <video data-autoplay muted loop playsinline preload="none" width="720" height="1280"
+               poster="../assets/video/termoli/vertical-poster.webp" src="../assets/video/termoli/vertical.mp4"
+               aria-label="Animated “Nostro comune di Termoli” arch"></video>
+        <button type="button" class="sound-toggle" aria-pressed="false" aria-label="Sound">
+          <svg class="icon icon--sm sound-toggle__off" aria-hidden="true"><use href="../assets/icons/sprite.svg#speaker-slash"></use></svg>
+          <svg class="icon icon--sm sound-toggle__on" aria-hidden="true"><use href="../assets/icons/sprite.svg#speaker-high"></use></svg>
+        </button>
+      </div>
     </section>
 
     <div class="case-section">

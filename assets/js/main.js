@@ -45,6 +45,21 @@
     });
   }
 
+  /* ---------- Sound toggle over a video ---------- */
+  document.querySelectorAll('.sound-toggle').forEach((btn) => {
+    const video = btn.parentElement.querySelector('video');
+    if (!video) return;
+    btn.addEventListener('click', () => {
+      const on = video.muted; // muted now → turn sound on
+      video.muted = !on;
+      btn.setAttribute('aria-pressed', String(on));
+      if (on && video.paused) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    });
+  });
+
   /* ---------- Smooth scroll (Lenis) ----------
      Same library and settings as the Framer "Smooth Scroll" component the
      original site used (intensity 10 → duration 1s, expo-out easing).
@@ -58,6 +73,58 @@
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       autoRaf: true,
     });
+  }
+
+  /* ---------- About: the photo docks into the bar ----------
+     At the top of the page the avatar is out of the bar, as the big photo.
+     Scrolling down carries the photo up into the bar's avatar slot (which
+     opens as it arrives); scrolling back to the top takes it out again. */
+  const bioPhoto = document.querySelector('.page-about .bio__photo');
+  const avatarSlot = document.querySelector('.page-about .nav a.avatar');
+  if (bioPhoto && avatarSlot) {
+    const body = document.body;
+    const ease = (t) => t * t * (3 - 2 * t);
+    let base = null; // photo's untransformed box, in page coordinates
+    let queued = false;
+
+    const measure = () => {
+      bioPhoto.style.transform = '';
+      const r = bioPhoto.getBoundingClientRect();
+      base = { x: r.left, y: r.top + window.scrollY, size: r.width };
+    };
+
+    const update = () => {
+      queued = false;
+      if (!base) measure();
+      const y = window.scrollY;
+      const bar = avatarSlot.parentElement.getBoundingClientRect();
+      // Done once the photo's centre would reach the bar's centre by scrolling alone
+      const range = Math.max(1, base.y + base.size / 2 - (bar.top + bar.height / 2));
+      const p = Math.min(1, Math.max(0, y / range));
+      const t = ease(p);
+
+      avatarSlot.style.setProperty('--dock', t.toFixed(4));
+      body.classList.toggle('avatar-docked', p >= 1);
+
+      const slot = avatarSlot.getBoundingClientRect();
+      const full = bar.height - 2 * parseFloat(getComputedStyle(avatarSlot.parentElement).paddingTop);
+      const cx = base.x + base.size / 2;
+      const cy = base.y - y + base.size / 2;
+      const tx = (slot.left + slot.width / 2 - cx) * t;
+      const ty = (slot.top + slot.height / 2 - cy) * t;
+      const scale = 1 + (full / base.size - 1) * t;
+      bioPhoto.style.transform = t > 0
+        ? `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${scale.toFixed(4)})`
+        : '';
+    };
+    const queue = () => {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    };
+
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', () => { base = null; queue(); });
+    window.addEventListener('load', () => { base = null; queue(); });
+    update();
   }
 
   /* ---------- Drag-to-scroll (mouse) ---------- */
@@ -172,6 +239,21 @@
   };
   window.addEventListener('pageswap', quietTransition);
   window.addEventListener('pagereveal', quietTransition);
+
+  /* Leaving a case study: the cover only morphs on the way in (home → case).
+     Going back, it just fades out with the rest of the page. */
+  window.addEventListener('pageswap', (e) => {
+    if (!e.viewTransition) return;
+    document.querySelectorAll('.case-hero img').forEach((img) => {
+      img.style.viewTransitionName = 'none';
+    });
+  });
+  // Coming back to this case later (back/forward cache): morph in again
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) document.querySelectorAll('.case-hero img').forEach((img) => {
+      img.style.viewTransitionName = '';
+    });
+  });
 
   /* ---------- Projects bar ----------
      Hover (or focus) a project icon: its name shows under the bar and, on the
@@ -514,25 +596,18 @@
       if (e.key === 'Escape' && active && !isCarousel()) setActive(null);
     });
 
+    // Mobile: the card under the carousel opens the project, like its icon
+    if (previewsBox) previewsBox.addEventListener('click', (e) => {
+      if (!isCarousel() || !active || !e.target.closest('.preview.is-active')) return;
+      active.click();
+    });
+
     window.addEventListener('resize', () => {
       if (isCarousel() && active) carousel.center(active, false);
       placeLabel();
       placePreview(true);
     });
 
-    /* Coming back to the home page from a case study: the case cover grows
-       back into the full-screen background, then fades out. */
-    window.addEventListener('pagereveal', (e) => {
-      if (!e.viewTransition || !Object.keys(covers).length) return;
-      const from = window.navigation && navigation.activation && navigation.activation.from;
-      const path = from && from.url ? new URL(from.url).pathname : '';
-      const key = Object.keys(covers).find((k) => path.includes(`/${k}/`));
-      if (!key) return;
-      if (!active) showCover(key);
-      e.viewTransition.finished.finally(() => {
-        if (!active) showCover(active ? active.dataset.project : null);
-      });
-    });
     // Back/forward cache: don't come back with a stale hover state
     window.addEventListener('pageshow', (e) => {
       if (e.persisted && isCarousel()) {
