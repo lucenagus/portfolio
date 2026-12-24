@@ -68,20 +68,25 @@ async function optimizeImage({ src, out, widths, mode = 'auto', quality = config
   return { src, kind: useLossless ? 'lossless' : `q${quality}`, widths: targets, size: total };
 }
 
-async function optimizeVideo({ src, out, maxWidth, crf = config.videoCrf, audio = false }) {
+async function optimizeVideo({ src, out, maxWidth, crf = config.videoCrf, audio = false, start, duration, denoise, x264 }) {
   const srcPath = path.join(SRC, src);
   const mp4 = path.join(OUT, 'video', `${out}.mp4`);
   const poster = path.join(OUT, 'video', `${out}-poster.webp`);
   if (await upToDate(srcPath, [mp4, poster])) return { src, skipped: true };
   await fs.mkdir(path.dirname(mp4), { recursive: true });
 
-  const scale = `scale='min(iw,${maxWidth})':-2:flags=lanczos`;
+  const scale = `${denoise ? `hqdn3d=${denoise},` : ''}scale='min(iw,${maxWidth})':-2:flags=lanczos`;
   await run(ffmpegPath, [
-    '-y', '-v', 'error', '-i', srcPath,
+    '-y', '-v', 'error',
+    // optional excerpt, in seconds
+    ...(start ? ['-ss', String(start)] : []),
+    ...(duration ? ['-t', String(duration)] : []),
+    '-i', srcPath,
     // most loops are muted, so audio is dropped; `audio: true` keeps it (AAC 128k)
     ...(audio ? ['-c:a', 'aac', '-b:a', '128k'] : ['-an']),
     '-vf', scale,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf),
+    ...(x264 ? ['-x264-params', x264] : []),
     '-profile:v', 'high', '-pix_fmt', 'yuv420p',
     '-movflags', '+faststart',
     mp4,

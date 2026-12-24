@@ -30,11 +30,12 @@ export default {
     { src: 'home/acaso-employee.png', out: 'home/acaso-employee', widths: [...FULL, 3840] },
     // Not on the site for now: { src: 'home/3d-scenes.jpg', out: 'home/3d-scenes', widths: FULL },
 
+    { src: 'termoli/cover.webp', out: 'termoli/cover', widths: [800, 1280, 1920, 2000] }, // also the home cover; source is 2000px wide
     { src: 'termoli/01.png', out: 'termoli/01', widths: FULL },
     { src: 'termoli/02.png', out: 'termoli/02', widths: FULL },
     { src: 'termoli/03.png', out: 'termoli/03', widths: FULL },
     { src: 'termoli/04.png', out: 'termoli/04', widths: HALF },
-    { src: 'termoli/05.png', out: 'termoli/05', widths: HALF },
+    { src: 'termoli/pin.png', out: 'termoli/pin', widths: HALF },
     { src: 'termoli/06.png', out: 'termoli/06', widths: [800, 1073] },
     { src: 'termoli/07.png', out: 'termoli/07', widths: FULL },
     { src: 'termoli/08.png', out: 'termoli/08', widths: FULL },
@@ -44,12 +45,31 @@ export default {
     { src: 'termoli/12.png', out: 'termoli/12', widths: FULL },
     { src: 'termoli/13.png', out: 'termoli/13', widths: FULL },
     { src: 'termoli/14.png', out: 'termoli/14', widths: FULL },
+
+    // Its cover is home/acaso-employee, above. The artwork (pills, mascot) is SVG,
+    // exported from the Figma deck straight into assets/img/acaso-employee
+    { src: 'acaso-employee/poster.png', out: 'acaso-employee/poster', widths: FULL },
+    { src: 'acaso-employee/backpack.png', out: 'acaso-employee/backpack', widths: FULL },
+    { src: 'acaso-employee/bolo.png', out: 'acaso-employee/cake', widths: FULL },
+    { src: 'acaso-employee/box.png', out: 'acaso-employee/box', widths: HALF },
+    { src: 'acaso-employee/case.png', out: 'acaso-employee/phone', widths: HALF },
+    { src: 'acaso-employee/shirtmockup-front.png', out: 'acaso-employee/tshirt-front', widths: HALF },
+    { src: 'acaso-employee/shirtmockup.png', out: 'acaso-employee/tshirt-back', widths: HALF },
+    { src: 'acaso-employee/Photo Mockup_ 5000 x 3333 px.png', out: 'acaso-employee/cap', widths: HALF },
+    { src: 'acaso-employee/bolachas.png', out: 'acaso-employee/coasters', widths: HALF },
+    { src: 'acaso-employee/garrafinha.png', out: 'acaso-employee/bottle', widths: HALF },
+    { src: 'acaso-employee/bookmark.png', out: 'acaso-employee/bookmark', widths: HALF },
+    { src: 'acaso-employee/pin.png', out: 'acaso-employee/pin', widths: HALF },
+    { src: 'acaso-employee/balao.png', out: 'acaso-employee/balloon', widths: HALF },
   ],
 
   videos: [
     // Full-screen covers (shown much larger than their 700px source): keep more detail
-    { src: 'home/acaso.mp4', out: 'home/acaso', maxWidth: 700, crf: 18 },
     { src: 'home/unleash.mp4', out: 'home/unleash', maxWidth: 700, crf: 18 },
+    // Excerpt of the 2:22 film, cut on scene changes. Light denoise (film grain is
+    // expensive) and extra bits for the dark scenes, which would band otherwise
+    { src: 'home/acaso-o-ponto.mp4', out: 'home/acaso-o-ponto', maxWidth: 1920, crf: 28,
+      start: 11.84, duration: 21.56, denoise: '3:0:6:0', x264: 'aq-mode=3:aq-strength=1.0:chroma-qp-offset=-4' },
     { src: 'termoli/motion-1.mp4', out: 'termoli/motion-1', maxWidth: 720 },
     { src: 'termoli/motion-2.mp4', out: 'termoli/motion-2', maxWidth: 720 },
     { src: 'termoli/motion-3.mp4', out: 'termoli/motion-3', maxWidth: 720 },

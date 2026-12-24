@@ -9,6 +9,78 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
+  /* ---------- Interaction sounds ----------
+     'pop' for any tap and for each project passing by, 'view' for opening or
+     leaving a page (voices in sound.js, same as Sprinter). Browsers keep a page
+     silent until its first tap; Chrome carries that over to the next page. */
+  const sfx = (() => {
+    const PENDING = 'gus.sound.view';
+    const TICK_GAP = 45; // ms: a fast sweep ticks like a wheel instead of buzzing
+    let engine = null;
+    let lastPop = 0;
+    let hushUntil = 0;
+
+    const url = (path) => new URL(path, SCRIPT_URL).href;
+    const load = () => {
+      // Fetch the engine's modules side by side instead of one after the other
+      ['audio/engine', 'audio/output', 'audio/render', 'sounds/themes', 'sounds/recipes', 'sounds/context',
+        'sounds/layers', 'sounds/press', 'sounds/mech', 'sounds/bubble'].forEach((f) => {
+        const link = document.createElement('link');
+        link.rel = 'modulepreload';
+        link.href = url(`vendor/cuelume/${f}.js`);
+        document.head.append(link);
+      });
+      return import(url('sound.js')).then((m) => {
+        engine = m;
+        m.unlock();
+      }).catch(() => { /* the site works fine without sound */ });
+    };
+
+    const play = (name) => {
+      if (!engine) return;
+      if (name === 'pop') {
+        const now = performance.now();
+        if (now - lastPop < TICK_GAP) return;
+        lastPop = now;
+      }
+      try { engine.sound(name); } catch { /* a nice-to-have */ }
+    };
+    // Passing a project by hand ticks; a tap that travels far sounds once
+    const tick = () => { if (performance.now() > hushUntil) play('pop'); };
+    ['touchstart', 'wheel'].forEach((t) =>
+      window.addEventListener(t, () => { hushUntil = 0; }, { passive: true, capture: true }));
+
+    // The click's own page is gone within milliseconds, so 'view' plays on arrival
+    const arrived = performance.now();
+    let arriving = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    try {
+      if (Date.now() - Number(sessionStorage.getItem(PENDING)) < 4000) arriving = true;
+      sessionStorage.removeItem(PENDING);
+    } catch { /* storage blocked */ }
+    // A slow load may be late, but not later than the page transition (1.1s)
+    load().then(() => { if (arriving && performance.now() - arrived < 1100) play('view'); });
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      try { sessionStorage.removeItem(PENDING); } catch { /* storage blocked */ }
+      play('view');
+    });
+
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('a[href], button');
+      if (!el) return;
+      const leaves = el.tagName === 'A' && !e.defaultPrevented && el.origin === location.origin &&
+        el.target !== '_blank' && !el.hash && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+      if (leaves) {
+        try { sessionStorage.setItem(PENDING, Date.now()); } catch { /* storage blocked */ }
+      } else {
+        play('pop');
+        hushUntil = performance.now() + 1200;
+      }
+    });
+
+    return { play, tick };
+  })();
+
   /* ---------- Fade media in when loaded ---------- */
   document.querySelectorAll('.fade-media').forEach((el) => {
     const done = () => el.classList.add('is-loaded');
@@ -104,7 +176,11 @@
       const t = ease(p);
 
       avatarSlot.style.setProperty('--dock', t.toFixed(4));
-      body.classList.toggle('avatar-docked', p >= 1);
+      const docked = p >= 1;
+      if (docked !== body.classList.contains('avatar-docked')) {
+        body.classList.toggle('avatar-docked', docked);
+        sfx.play('pop'); // the photo lands in the bar, or leaves it
+      }
 
       const slot = avatarSlot.getBoundingClientRect();
       const full = bar.height - 2 * parseFloat(getComputedStyle(avatarSlot.parentElement).paddingTop);
@@ -341,6 +417,7 @@
       const key = item ? item.dataset.project : null;
 
       if (item) {
+        sfx.tick();
         item.classList.add('is-active');
         if (label) {
           const appearing = !label.classList.contains('is-visible');

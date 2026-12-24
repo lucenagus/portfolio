@@ -32,8 +32,8 @@
         <a href="../contact/">Contact</a>
       </nav>
       <nav class="projects bar" aria-label="Projects">
-        <button type="button" class="project" data-project="acaso" aria-label="Acaso Brand (coming soon)"><svg class="project__icon project__icon--acaso" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-acaso"></use></svg></button>
-        <button type="button" class="project" data-project="acaso-employee" aria-label="Acaso Employee Branding (coming soon)"><svg class="project__icon project__icon--acaso-employee" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-acaso-employee"></use></svg></button>
+        <button type="button" class="project" data-project="acaso" aria-label="Acaso (coming soon)"><svg class="project__icon project__icon--acaso" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-acaso"></use></svg></button>
+        <a class="project" href="../acaso-employee/" data-project="acaso-employee" aria-label="Acaso Employee Branding"><svg class="project__icon project__icon--acaso-employee" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-acaso-employee"></use></svg></a>
         <button type="button" class="project" data-project="sprinter" aria-label="Sprinter (coming soon)"><svg class="project__icon project__icon--sprinter" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-sprinter"></use></svg></button>
         <a class="project" href="./" data-project="termoli" aria-label="Rebranding Termoli" aria-current="page"><svg class="project__icon project__icon--termoli" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-termoli"></use></svg></a>
         <button type="button" class="project" data-project="unleash" aria-label="Unleash America 2026 Download by Acaso (coming soon)"><svg class="project__icon project__icon--unleash" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-unleash"></use></svg></button>
@@ -56,10 +56,10 @@
 
     <!-- Cover: the home page background morphs into this image -->
     <figure class="bleed case-hero">
-      <img src="../assets/img/termoli/01-1920.webp"
-           srcset="../assets/img/termoli/01-800.webp 800w, ../assets/img/termoli/01-1280.webp 1280w, ../assets/img/termoli/01-1920.webp 1920w, ../assets/img/termoli/01-2880.webp 2880w"
-           sizes="100vw" width="2880" height="1620" fetchpriority="high"
-           alt="Red banner with a cream arch reading “Nostro comune di Termoli”">
+      <img src="../assets/img/termoli/cover-1920.webp"
+           srcset="../assets/img/termoli/cover-800.webp 800w, ../assets/img/termoli/cover-1280.webp 1280w, ../assets/img/termoli/cover-1920.webp 1920w, ../assets/img/termoli/cover-2000.webp 2000w"
+           sizes="100vw" width="2000" height="1125" fetchpriority="high"
+           alt="Black signpost with red and cream signs to Duomo di Termoli, Castello Svevo and Piazza Bisceglie, in front of a blue house">
     </figure>
 
     <!-- Overview -->
@@ -95,19 +95,29 @@
       <div class="overview__content">
         <p class="lead">The project was developed as a submission for the “Rebranding Termoli” international competition, launched by <a class="link-underline" href="https://www.terravivacompetitions.com/" target="_blank" rel="noopener">TerraViva Competitions</a> in collaboration with <a class="link-underline" href="https://fondazionemacte.com/en" target="_blank" rel="noopener">Fondazione MACTE</a> and the Municipality of Termoli. The initiative invited designers, architects, and creatives from around the world to propose a new urban brand identity for Termoli — a coastal town in southern Italy with deep cultural roots and a strong connection to the Adriatic Sea.</p>
 
-        <ul class="rows">
+        <ul class="edu" aria-label="Award and press">
           <li>
-            <a class="row" href="https://www.terravivacompetitions.com/rebranding-termoli-competition-results-2025/" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#medal"></use></svg>
-              <span class="row__text"><span class="label">Award</span><span class="row__title">Golden Mention – Terraviva Competitions</span></span>
-              <svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-up-right"></use></svg>
+            <a class="edu__card" href="https://www.terravivacompetitions.com/rebranding-termoli-competition-results-2025/" target="_blank" rel="noopener">
+              <span class="edu__icon">
+                <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#medal"></use></svg>
+              </span>
+              <span class="edu__body">
+                <span class="edu__name">Terraviva Competitions</span>
+                <span class="edu__sub">Award – Golden Mention</span>
+              </span>
+              <svg class="icon icon--sm edu__arrow" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-up-right"></use></svg>
             </a>
           </li>
           <li>
-            <a class="row" href="https://www.professionearchitetto.it/news/notizie/32989/italia-ridisegna-termoli-candidata-capitale-arte-contemporanea-primo-studio-nosce" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#newspaper-clipping"></use></svg>
-              <span class="row__text"><span class="label">Featured in</span><span class="row__title">Professione Architetto</span></span>
-              <svg class="icon icon--sm" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-up-right"></use></svg>
+            <a class="edu__card" href="https://www.professionearchitetto.it/news/notizie/32989/italia-ridisegna-termoli-candidata-capitale-arte-contemporanea-primo-studio-nosce" target="_blank" rel="noopener">
+              <span class="edu__icon">
+                <svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#newspaper-clipping"></use></svg>
+              </span>
+              <span class="edu__body">
+                <span class="edu__name">Professione Architetto</span>
+                <span class="edu__sub">Featured in</span>
+              </span>
+              <svg class="icon icon--sm edu__arrow" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-up-right"></use></svg>
             </a>
           </li>
         </ul>
@@ -167,10 +177,10 @@
              sizes="(min-width: 810px) 50vw, 100vw" width="2160" height="1440"
              alt="Yellow arch-shaped poster reading “Il nostro comune è anche il tuo” on a town facade">
         <img loading="lazy" decoding="async"
-             src="../assets/img/termoli/05-1080.webp"
-             srcset="../assets/img/termoli/05-640.webp 640w, ../assets/img/termoli/05-1080.webp 1080w, ../assets/img/termoli/05-1600.webp 1600w, ../assets/img/termoli/05-2160.webp 2160w"
-             sizes="(min-width: 810px) 50vw, 100vw" width="2160" height="1215"
-             alt="Red wayfinding signpost in front of a blue building">
+             src="../assets/img/termoli/pin-1080.webp"
+             srcset="../assets/img/termoli/pin-640.webp 640w, ../assets/img/termoli/pin-1080.webp 1080w, ../assets/img/termoli/pin-1600.webp 1600w, ../assets/img/termoli/pin-2160.webp 2160w"
+             sizes="(min-width: 810px) 50vw, 100vw" width="2160" height="1527"
+             alt="Enamel pin of the Termoli emblem on a red background">
       </div>
     </div>
 
@@ -277,6 +287,13 @@
              srcset="../assets/img/termoli/14-800.webp 800w, ../assets/img/termoli/14-1280.webp 1280w, ../assets/img/termoli/14-1920.webp 1920w, ../assets/img/termoli/14-2880.webp 2880w"
              sizes="100vw" width="2880" height="1620"
              alt="“Cuore d’Italia” poster with an arch-framed street photo on mint green">
+      </figure>
+      <figure class="bleed">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/termoli/01-1920.webp"
+             srcset="../assets/img/termoli/01-800.webp 800w, ../assets/img/termoli/01-1280.webp 1280w, ../assets/img/termoli/01-1920.webp 1920w, ../assets/img/termoli/01-2880.webp 2880w"
+             sizes="100vw" width="2880" height="1620"
+             alt="Red banner with a cream arch reading “Nostro comune di Termoli”">
       </figure>
     </div>
   </main>

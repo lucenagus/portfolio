@@ -9,10 +9,12 @@ index.html            Work (home)
 about/index.html      About
 contact/index.html    Contact
 termoli/index.html    Case: Rebranding Termoli
+acaso-employee/       Case: Acaso Employee Branding
 assets/
   css/style.css       Tokens, tipografia e breakpoints
   js/main.js          Interações (barra de projetos, smooth scroll, vídeos lazy, cursor)
-  js/vendor/          Bibliotecas de terceiros copiadas do npm (Lenis)
+  js/sound.js         Vozes dos sons de interface (as mesmas do Sprinter)
+  js/vendor/          Bibliotecas de terceiros (Lenis, do npm; Cuelume, copiada do Sprinter)
   icons/sprite.svg    Ícones Phosphor + ícones dos projetos (gerado; fontes em /icons-src)
   img/                Imagens otimizadas (WebP, várias larguras — gerado)
   video/              Vídeos otimizados (H.264 + poster — gerado)
@@ -73,6 +75,16 @@ Suaviza a rolagem vertical das páginas internas (a Home não rola).
 Fica desligado para quem ativa "reduzir movimento" no sistema e não altera o scroll por toque.
 O arquivo é servido localmente (`assets/js/vendor/lenis.min.js`); para atualizar:
 `npm update lenis && npm run vendor`.
+
+## Sons
+
+Três sons sintetizados na hora pela Cuelume (MIT, sem arquivos de áudio), iguais aos do Sprinter:
+
+- **pop**: qualquer toque, cada projeto que passa na barra e a foto do About encaixando na barra;
+- **view**: abrir ou voltar de uma página (toca na chegada, junto com a transição);
+- **done**: concluir algo. Ainda sem uso no site.
+
+Não há botão para desligar. Os navegadores só liberam áudio depois do primeiro clique. Vozes em `assets/js/sound.js`; gatilhos no início do `main.js`.
 
 ## Fluxo de trabalho
 
