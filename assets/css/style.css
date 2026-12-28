@@ -774,7 +774,7 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
   background: var(--termoli-red);
 }
 .pair > img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 720 / 810; }
-.pair--landscape > img { aspect-ratio: 3 / 2; }
+.pair--three > img { aspect-ratio: 4 / 5; }
 .case--acaso-employee .pair { background: #df99ef; }
 
 /* Vector artwork centred on a brand colour */
@@ -787,19 +787,12 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
 }
 .art img { width: 100%; height: auto; max-width: 560px; }
 .art--yellow { background: #f3df8a; }
+.art--yellow img { width: 72%; }
 .art--wide { aspect-ratio: auto; padding: clamp(64px, 10vw, 160px) var(--gutter); }
 .art--wide img { max-width: min(760px, 88%); }
 
-/* Colour palette: violet takes the lead */
-.palette { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.palette li {
-  min-height: 120px;
-  padding: 16px;
-  border-radius: var(--radius-sm);
-}
-.palette li:first-child { grid-column: 1 / -1; min-height: 200px; }
-.palette li:nth-child(5) { box-shadow: inset 0 0 0 1px var(--line); }
-.palette li:last-child { grid-column: 1 / -1; }
+/* Colour palette: artwork from the deck, one arrangement per breakpoint */
+.palette img { width: 100%; height: auto; }
 
 .case-section { margin-top: var(--space-section); }
 .case-section--tight { margin-top: var(--space-block); }
@@ -886,10 +879,7 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
 @media (min-width: 810px) {
   .case { padding-top: 132px; }
   .pair { grid-template-columns: 1fr 1fr; }
-  .palette { grid-template-columns: 4fr 1fr 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; min-height: 440px; }
-  .palette li, .palette li:first-child { min-height: 0; grid-column: auto; grid-row: 1 / -1; }
-  .palette li:nth-child(5) { grid-area: 1 / 5; }
-  .palette li:last-child { grid-area: 2 / 5; }
+  .pair--three { grid-template-columns: repeat(3, 1fr); }
   .trio { gap: 20px; }
   .value { grid-template-columns: 1fr 1fr; gap: 24px; }
   .statement { grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; }
