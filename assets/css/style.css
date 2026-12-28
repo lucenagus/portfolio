@@ -417,6 +417,7 @@ html:active-view-transition .bars { view-transition-name: bars; }
   transform: none;
   transition: opacity 0.25s, transform 0.4s var(--ease-out);
 }
+.preview__link { display: none; } /* mobile only (below) */
 .preview__meta { display: flex; gap: 8px; color: var(--subtle); }
 .preview__desc {
   font-size: 15px;
@@ -534,10 +535,19 @@ html:active-view-transition .bars { view-transition-name: bars; }
     width: calc(100% - 2 * var(--gutter));
     margin-bottom: max(16px, env(safe-area-inset-bottom));
   }
-  .page-home .preview { padding: 18px 20px 16px; }
+  .page-home .preview { position: relative; padding: 18px 20px 16px; }
   .page-home .preview__desc { display: none; } /* mobile card: meta, tags and CTA only */
-  /* Tapping the card = tapping the centred icon (opens the case) */
-  .page-home .preview.is-active { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* The whole card is a link to the case. Kept above the full-screen
+     scroller so the tap always lands on it */
+  .page-home .previews { position: relative; z-index: 2; }
+  .page-home .preview.is-active .preview__link {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
 
   /* Swipe hint: a hand on the bar, pivoting on its wrist from right to left
      while it slides the same way; fades out, fades back in at the start */

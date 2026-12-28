@@ -673,12 +673,6 @@
       if (e.key === 'Escape' && active && !isCarousel()) setActive(null);
     });
 
-    // Mobile: the card under the carousel opens the project, like its icon
-    if (previewsBox) previewsBox.addEventListener('click', (e) => {
-      if (!isCarousel() || !active || !e.target.closest('.preview.is-active')) return;
-      active.click();
-    });
-
     window.addEventListener('resize', () => {
       if (isCarousel() && active) carousel.center(active, false);
       placeLabel();
