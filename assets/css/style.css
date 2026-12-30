@@ -328,7 +328,8 @@ html:active-view-transition .bars { view-transition-name: bars; }
 .bars__label:empty { display: none; }
 .bars__lock { display: inline-block; width: 12px; height: 12px; margin-left: 4px; vertical-align: top; } /* project without a page yet */
 
-/* ---------- Footer ---------- */
+/* ---------- Footer ----------
+   Content sits low: twice the space above it as below */
 .site-footer {
   background: var(--inverse-bg);
   color: var(--inverse-fg);
@@ -337,8 +338,8 @@ html:active-view-transition .bars { view-transition-name: bars; }
   display: flex;
   flex-direction: column-reverse;
   align-items: flex-start;
-  gap: 24px;
-  padding: 40px var(--gutter);
+  gap: 20px;
+  padding: 40px var(--gutter) max(20px, env(safe-area-inset-bottom));
 }
 .socials { display: flex; gap: 24px; }
 .socials a { opacity: 1; transition: opacity 0.2s, transform 0.3s var(--ease-out); }
@@ -349,8 +350,7 @@ html:active-view-transition .bars { view-transition-name: bars; }
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    min-height: 124px;
-    padding: 0 40px;
+    padding: 48px 40px 24px;
   }
 }
 
@@ -725,21 +725,7 @@ a.edu__card:active { transform: scale(0.99); }
 }
 .contact-intro { margin-top: 16px; }
 
-/* Link rows (contact + case study awards) */
-.rows { display: grid; margin-top: 40px; border-bottom: 1px solid var(--line); }
-.row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 4px;
-  border-top: 1px solid var(--line);
-}
-.row__text { flex: 1; display: grid; gap: 4px; }
-.row__text .label { color: var(--muted); }
-.row__title { font-size: 20px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; }
-.row > * { transition: transform 0.35s var(--ease-out); }
-a.row:hover > :not(:last-child) { transform: translateX(6px); }
-a.row:hover > :last-child { transform: translate(2px, -2px); }
+.page-contact .edu { margin-top: 40px; }
 
 /* ==========================================================================
    CASE STUDIES
