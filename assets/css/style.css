@@ -804,6 +804,9 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
   .tv > img { width: 100%; height: auto; aspect-ratio: 1.36; object-fit: cover; }
 }
 .case--unleash .pair { background: none; }
+.pair--inset { gap: var(--gap-inset, 16px); } /* within the page margins, with air between */
+.pair--inset > img { border-radius: 12px; } /* same corners as the teaser below */
+@media (min-width: 810px) { .pair--inset { --gap-inset: 24px; } }
 /* Dark backdrop: no light hairline between images whose heights aren't whole pixels */
 .stack { background: #080505; }
 
