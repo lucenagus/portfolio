@@ -27,6 +27,7 @@ const ICONS = [
   'check',
   'speaker-high',
   'speaker-slash',
+  'lock-simple',
 ];
 
 const symbols = [];

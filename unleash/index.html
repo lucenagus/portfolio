@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unleash America Download — Gustavo Lucena</title>
+  <meta name="description" content="Event branding for Unleash America Download, a breakfast with HR leaders in São Paulo by Acaso, Natura and Sem Parar, played as a card game.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Unleash America Download — Gustavo Lucena">
+  <meta property="og:description" content="Event branding for a breakfast with HR leaders in São Paulo, played as a card game.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="icon" href="../assets/img/favicon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../assets/img/favicon-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Sometype+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../assets/js/vendor/lenis.min.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body class="page-case">
+  <a class="skip-link label" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="bars">
+      <nav class="nav bar label" aria-label="Main">
+        <a class="avatar" href="../" aria-label="Gustavo Lucena — home"><img src="../assets/img/shared/avatar-96.webp" width="36" height="36" alt=""></a>
+        <a href="../">Work</a>
+        <a href="../about/">About</a>
+        <a href="../contact/">Contact</a>
+      </nav>
+      <nav class="projects bar" aria-label="Projects">
+        <button type="button" class="project" data-project="acaso" aria-label="Acaso (coming soon)"><svg class="project__icon project__icon--acaso" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-acaso"></use></svg></button>
+        <a class="project" href="../acaso-employee/" data-project="acaso-employee" aria-label="Acaso Employee Branding"><svg class="project__icon project__icon--acaso-employee" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-acaso-employee"></use></svg></a>
+        <button type="button" class="project" data-project="sprinter" aria-label="Sprinter (coming soon)"><svg class="project__icon project__icon--sprinter" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-sprinter"></use></svg></button>
+        <a class="project" href="../termoli/" data-project="termoli" aria-label="Rebranding Termoli"><svg class="project__icon project__icon--termoli" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-termoli"></use></svg></a>
+        <a class="project" href="./" data-project="unleash" aria-label="Unleash America Download" aria-current="page"><svg class="project__icon project__icon--unleash" aria-hidden="true"><use href="../assets/icons/sprite.svg#project-unleash"></use></svg></a>
+      </nav>
+    </div>
+    <p class="bars__label" aria-hidden="true"></p>
+  </header>
+
+  <main id="main" class="case case--unleash">
+    <!-- Intro -->
+    <section class="wrap case-intro">
+      <p class="case-intro__text">Unleash Download took the conversations from UNLEASH America, in Las Vegas, to a breakfast with HR leaders in São Paulo. Its identity turns the future of work into a card game, dealt by Acaso, Natura and Sem Parar on the same green felt.</p>
+      <div class="case-intro__meta meta">
+        <a href="https://aca.so/" target="_blank" rel="noopener">Acaso <svg class="icon icon--xs" aria-hidden="true"><use href="../assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <span>2026</span>
+      </div>
+    </section>
+
+    <!-- Cover: the same loop as on the home page, which morphs into it -->
+    <figure class="bleed case-hero case-hero--loop" style="--cover-bg:#0b0607">
+      <video data-autoplay muted loop playsinline preload="auto" width="1016" height="1306"
+             poster="../assets/video/home/unleash-poster.webp" src="../assets/video/home/unleash.mp4"
+             aria-label="Loop of the campaign objects on black: a deck of cards, a croissant, dice, a poker chip, a flip-flop and a martini"></video>
+      <script>
+        /* Coming from the home page: carry on from the frame it was showing (saved by main.js) */
+        (function (v) {
+          try {
+            var s = JSON.parse(sessionStorage.getItem('cover-loop'));
+            sessionStorage.removeItem('cover-loop');
+            if (!s || s.src !== v.src || Date.now() - s.at > 4000) return;
+            v.poster = s.frame;
+            var seek = function () { v.currentTime = (s.time + (Date.now() - s.at) / 1000) % v.duration; };
+            if (v.readyState) seek(); else v.addEventListener('loadedmetadata', seek, { once: true });
+          } catch (e) { /* storage blocked: starts from the beginning */ }
+        })(document.currentScript.previousElementSibling);
+      </script>
+    </figure>
+
+    <!-- Overview -->
+    <section class="wrap case-section--tight overview">
+      <aside class="overview__aside">
+        <h1 class="overview__title">Unleash America Download</h1>
+        <p class="overview__place meta">São Paulo, Brazil</p>
+
+        <dl class="credits">
+          <div>
+            <dt class="label">Creative &amp; Art Direction</dt>
+            <dd class="meta">Gustavo Lucena</dd>
+          </div>
+          <div>
+            <dt class="label">Event Concept</dt>
+            <dd class="meta">Gustavo Lucena</dd>
+            <dd class="meta">Andréa Araújo</dd>
+          </div>
+          <div>
+            <dt class="label">Photography</dt>
+            <dd class="meta">Pedro Pavanato</dd>
+          </div>
+        </dl>
+
+        <ul class="tags label" aria-label="Disciplines">
+          <li>Event Branding</li>
+          <li>Art Direction</li>
+          <li>Experience Design</li>
+          <li>Motion</li>
+          <li>Print</li>
+          <li>Presentation</li>
+        </ul>
+      </aside>
+
+      <div class="overview__content">
+        <p class="lead">On 14 April 2026, Acaso, Natura and Sem Parar invited 30 heads of HR to Le Cordon Bleu, in São Paulo, to unpack UNLEASH America and discuss where people management is heading. I worked on the event from the first idea to the last chair in the room: its concept and script, its brand across every channel, and the finishing and set-up on site.</p>
+
+        <h2 class="title">A casino table set for breakfast.</h2>
+        <p class="body">HR events tend to look alike: formal, corporate and a little stiff. The imagery for Download set out to break away from that and show that Acaso approaches HR differently: up close, straight to the point and with its eyes on the future.</p>
+        <p class="body">The identity follows a route. UNLEASH America happened in Las Vegas, the download happened in São Paulo, and the next UNLEASH would be in Paris. The casino table became the place where the three cities meet: cards, chips and dice share the felt with a Brazilian flip-flop and a French croissant.</p>
+      </div>
+    </section>
+
+    <!-- Objects: every one on black and on green felt -->
+    <div class="case-section--tight stack">
+      <div class="objects">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-cards-black-800.webp"
+             srcset="../assets/img/unleash/object-cards-black-480.webp 480w, ../assets/img/unleash/object-cards-black-800.webp 800w, ../assets/img/unleash/object-cards-black-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="Deck of cards with the Unleash Download logo and the Acaso symbol as its suit, on black">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-cards-green-800.webp"
+             srcset="../assets/img/unleash/object-cards-green-480.webp 480w, ../assets/img/unleash/object-cards-green-800.webp 800w, ../assets/img/unleash/object-cards-green-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="The same deck of cards on green felt">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-croissant-black-800.webp"
+             srcset="../assets/img/unleash/object-croissant-black-480.webp 480w, ../assets/img/unleash/object-croissant-black-800.webp 800w, ../assets/img/unleash/object-croissant-black-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="Croissant on a white plate, on black">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-croissant-green-800.webp"
+             srcset="../assets/img/unleash/object-croissant-green-480.webp 480w, ../assets/img/unleash/object-croissant-green-800.webp 800w, ../assets/img/unleash/object-croissant-green-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="The same croissant on green felt">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-dice-green-800.webp"
+             srcset="../assets/img/unleash/object-dice-green-480.webp 480w, ../assets/img/unleash/object-dice-green-800.webp 800w, ../assets/img/unleash/object-dice-green-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="Three dice reading 14, ABR and 08:30, the date and time of the event, on green felt">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-dice-black-800.webp"
+             srcset="../assets/img/unleash/object-dice-black-480.webp 480w, ../assets/img/unleash/object-dice-black-800.webp 800w, ../assets/img/unleash/object-dice-black-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="The same dice on black">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-flipflop-green-800.webp"
+             srcset="../assets/img/unleash/object-flipflop-green-480.webp 480w, ../assets/img/unleash/object-flipflop-green-800.webp 800w, ../assets/img/unleash/object-flipflop-green-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="Green and yellow flip-flop on green felt">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-flipflop-black-800.webp"
+             srcset="../assets/img/unleash/object-flipflop-black-480.webp 480w, ../assets/img/unleash/object-flipflop-black-800.webp 800w, ../assets/img/unleash/object-flipflop-black-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="The same flip-flop on black">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-chip-black-800.webp"
+             srcset="../assets/img/unleash/object-chip-black-480.webp 480w, ../assets/img/unleash/object-chip-black-800.webp 800w, ../assets/img/unleash/object-chip-black-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="Pink poker chip stamped with the Le Cordon Bleu logo, on black">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-chip-green-800.webp"
+             srcset="../assets/img/unleash/object-chip-green-480.webp 480w, ../assets/img/unleash/object-chip-green-800.webp 800w, ../assets/img/unleash/object-chip-green-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="The same poker chip on green felt">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-martini-black-800.webp"
+             srcset="../assets/img/unleash/object-martini-black-480.webp 480w, ../assets/img/unleash/object-martini-black-800.webp 800w, ../assets/img/unleash/object-martini-black-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="Martini with olives seen from above, on black">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/object-martini-green-800.webp"
+             srcset="../assets/img/unleash/object-martini-green-480.webp 480w, ../assets/img/unleash/object-martini-green-800.webp 800w, ../assets/img/unleash/object-martini-green-1200.webp 1200w"
+             sizes="(min-width: 810px) 25vw, 75vw" width="1200" height="800"
+             alt="The same martini on green felt">
+      </div>
+    </div>
+
+    <!-- Brand -->
+    <section class="wrap case-section" aria-labelledby="brand-title">
+      <div class="content-col">
+        <h2 class="title" id="brand-title">Four brands, one table.</h2>
+        <p class="body">UNLEASH already had a strong logo and an unmistakable pink. Both stayed, and Download got a voice of its own: a high-contrast serif, set in compositions inspired by editorial design. Together they set the tone for an event that uplifts HR, and they suit a refined breakfast from one of the best kitchens in São Paulo.</p>
+        <p class="body">Black and felt green complete the palette, and the Acaso symbol takes the place of the suit on every card. As host of the event, Acaso has the dominant logo, with Natura and Sem Parar signing alongside it.</p>
+      </div>
+    </section>
+
+    <div class="case-section--tight stack">
+    <figure class="bleed">
+      <img loading="lazy" decoding="async"
+           src="../assets/img/unleash/cover-1920.webp"
+           srcset="../assets/img/unleash/cover-800.webp 800w, ../assets/img/unleash/cover-1280.webp 1280w, ../assets/img/unleash/cover-1920.webp 1920w, ../assets/img/unleash/cover-2880.webp 2880w, ../assets/img/unleash/cover-3840.webp 3840w"
+           sizes="100vw" width="3840" height="2160"
+           alt="Unleash Download, Brazil edition: the logo surrounded by a deck of cards, a croissant, dice, a poker chip, a flip-flop and a martini">
+    </figure>
+      <div class="pair">
+        <div class="art art--ink"><img loading="lazy" decoding="async" src="../assets/img/unleash/logo.svg" width="407" height="114" alt="Unleash Download logo"></div>
+        <div class="art art--pink"><img loading="lazy" decoding="async" src="../assets/img/unleash/chip.svg" width="522" height="522" alt="Poker chip symbol with the calligraphic D of Download"></div>
+      </div>
+    </div>
+
+    <!-- Campaign and event -->
+    <section class="wrap case-section" aria-labelledby="campaign-title">
+      <div class="content-col">
+        <h2 class="title" id="campaign-title">The croissants are in the oven.</h2>
+        <p class="body">The game started with the invitation. Posts, emails and a teaser went out ahead of the event, giving guests a taste of what they would find there. The day before, they got one last note: the croissants were already in the oven.</p>
+        <p class="body">At Le Cordon Bleu, the brand had to live with silverware, flowers and a room full of character. Table cards, badges, lanyards, a cube totem, decks of cards, answer cards and stickers were designed for that setting.</p>
+      </div>
+    </section>
+
+    <div class="case-section--tight stack">
+      <div class="pair pair--square">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/post-date-1080.webp"
+             srcset="../assets/img/unleash/post-date-640.webp 640w, ../assets/img/unleash/post-date-1080.webp 1080w, ../assets/img/unleash/post-date-1600.webp 1600w, ../assets/img/unleash/post-date-2160.webp 2160w"
+             sizes="(min-width: 810px) 50vw, 100vw" width="2160" height="2160"
+             alt="Post announcing the event, with a deck of cards on black">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/post-croissant-1080.webp"
+             srcset="../assets/img/unleash/post-croissant-640.webp 640w, ../assets/img/unleash/post-croissant-1080.webp 1080w, ../assets/img/unleash/post-croissant-1600.webp 1600w, ../assets/img/unleash/post-croissant-2160.webp 2160w"
+             sizes="(min-width: 810px) 50vw, 100vw" width="2160" height="2160"
+             alt="Post reading “Os croissants já estão no forno. Te esperamos amanhã!” (the croissants are in the oven, see you tomorrow)">
+      </div>
+    </div>
+
+    <section class="wrap case-section statement statement--square">
+      <p class="statement__title">Vegas<br>to SP<br>to Paris</p>
+      <div class="statement__media">
+        <video data-autoplay muted loop playsinline preload="none" width="1080" height="1080"
+               poster="../assets/video/unleash/teaser-poster.webp" src="../assets/video/unleash/teaser.mp4"
+               aria-label="Teaser alternating lines of type with the objects of the campaign"></video>
+        <button type="button" class="sound-toggle" aria-pressed="false" aria-label="Sound">
+          <svg class="icon icon--sm sound-toggle__off" aria-hidden="true"><use href="../assets/icons/sprite.svg#speaker-slash"></use></svg>
+          <svg class="icon icon--sm sound-toggle__on" aria-hidden="true"><use href="../assets/icons/sprite.svg#speaker-high"></use></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- On site -->
+    <div class="case-section--tight stack">
+      <figure class="bleed">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/macarons-1920.webp"
+             srcset="../assets/img/unleash/macarons-800.webp 800w, ../assets/img/unleash/macarons-1280.webp 1280w, ../assets/img/unleash/macarons-1920.webp 1920w, ../assets/img/unleash/macarons-2880.webp 2880w"
+             sizes="100vw" width="2880" height="1920"
+             alt="Black table card with the Unleash Download, Acaso, Natura and Sem Parar logos next to a box of Le Cordon Bleu macarons">
+      </figure>
+      <div class="pair">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/deck-table-1080.webp"
+             srcset="../assets/img/unleash/deck-table-640.webp 640w, ../assets/img/unleash/deck-table-1080.webp 1080w, ../assets/img/unleash/deck-table-1600.webp 1600w, ../assets/img/unleash/deck-table-2160.webp 2160w"
+             sizes="(min-width: 810px) 80vw, 135vw" width="2160" height="1440" style="object-position:12% 50%"
+             alt="Deck of pink cards over an answer card with the letter A on a breakfast table">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/sticker-1080.webp"
+             srcset="../assets/img/unleash/sticker-640.webp 640w, ../assets/img/unleash/sticker-1080.webp 1080w, ../assets/img/unleash/sticker-1600.webp 1600w"
+             sizes="(min-width: 810px) 50vw, 100vw" width="1600" height="2400"
+             alt="Box of macarons with a blue Le Cordon Bleu ribbon and a pink sticker with the Acaso symbol">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/badge-1080.webp"
+             srcset="../assets/img/unleash/badge-640.webp 640w, ../assets/img/unleash/badge-1080.webp 1080w, ../assets/img/unleash/badge-1600.webp 1600w, ../assets/img/unleash/badge-2160.webp 2160w"
+             sizes="(min-width: 810px) 80vw, 135vw" width="2160" height="1440"
+             alt="Speaker with a pink Unleash Download badge, a microphone and a deck of cards">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/table-card-1080.webp"
+             srcset="../assets/img/unleash/table-card-640.webp 640w, ../assets/img/unleash/table-card-1080.webp 1080w, ../assets/img/unleash/table-card-1600.webp 1600w, ../assets/img/unleash/table-card-2160.webp 2160w"
+             sizes="(min-width: 810px) 80vw, 135vw" width="2160" height="1440"
+             alt="Table card with the event and partner logos on a set plate">
+      </div>
+      <figure class="bleed">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/room-1920.webp"
+             srcset="../assets/img/unleash/room-800.webp 800w, ../assets/img/unleash/room-1280.webp 1280w, ../assets/img/unleash/room-1920.webp 1920w, ../assets/img/unleash/room-2880.webp 2880w"
+             sizes="100vw" width="2880" height="1920"
+             alt="Room at Le Cordon Bleu set for breakfast, with black cards on every plate and a screen reading “Time to play”">
+      </figure>
+    </div>
+
+    <!-- Dynamics -->
+    <section class="wrap case-section" aria-labelledby="play-title">
+      <div class="content-col">
+        <h2 class="title" id="play-title">Place your bets.</h2>
+        <p class="body">The casino also shaped how the morning worked. Guests found cards and pens on their tables and opened the day by answering one question: if you could bet all your chips on a single change in people management, what would it be?</p>
+        <p class="body">Then came three hands, one for each topic: agentic AI and hybrid management, continuous disruption, and where a real edge comes from. In every round the dealer opened the deck, the speakers placed the first bet and the tables played, raising letters from A to E.</p>
+      </div>
+    </section>
+
+    <div class="case-section--tight stack">
+      <figure class="bleed">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/question-card-1920.webp"
+             srcset="../assets/img/unleash/question-card-800.webp 800w, ../assets/img/unleash/question-card-1280.webp 1280w, ../assets/img/unleash/question-card-1920.webp 1920w, ../assets/img/unleash/question-card-2880.webp 2880w"
+             sizes="100vw" width="2880" height="1620"
+             alt="Playing card on green felt with a handwritten question: if you could bet all your chips on a single change in people management, what would it be?">
+      </figure>
+      <div class="pair">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/deck-hands-1080.webp"
+             srcset="../assets/img/unleash/deck-hands-640.webp 640w, ../assets/img/unleash/deck-hands-1080.webp 1080w, ../assets/img/unleash/deck-hands-1600.webp 1600w, ../assets/img/unleash/deck-hands-2160.webp 2160w"
+             sizes="(min-width: 810px) 50vw, 100vw" width="2160" height="2430"
+             alt="Guest holding a deck of pink cards at the table">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/cards-answers-1080.webp"
+             srcset="../assets/img/unleash/cards-answers-640.webp 640w, ../assets/img/unleash/cards-answers-1080.webp 1080w, ../assets/img/unleash/cards-answers-1600.webp 1600w"
+             sizes="(min-width: 810px) 50vw, 100vw" width="1600" height="1654"
+             alt="Hands holding cards with answers handwritten by the guests">
+      </div>
+      <figure class="bleed">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/topics-cards-1920.webp"
+             srcset="../assets/img/unleash/topics-cards-800.webp 800w, ../assets/img/unleash/topics-cards-1280.webp 1280w, ../assets/img/unleash/topics-cards-1920.webp 1920w, ../assets/img/unleash/topics-cards-2048.webp 2048w"
+             sizes="100vw" width="2048" height="1152"
+             alt="Printed cards scattered on a table in soft window light, each with a topic such as hybrid management, governance in AI and the future of the CHRO">
+      </figure>
+      <figure class="bleed tv">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/quiz-tv-1920.webp"
+             srcset="../assets/img/unleash/quiz-tv-800.webp 800w, ../assets/img/unleash/quiz-tv-1280.webp 1280w, ../assets/img/unleash/quiz-tv-1920.webp 1920w, ../assets/img/unleash/quiz-tv-2880.webp 2880w"
+             sizes="(max-width: 809.98px) 111vw, 100vw" width="2880" height="1920"
+             alt="Large TV hanging from a ceiling pole, showing a quiz question about AI agents with five answers on casino chips, from A to E">
+      </figure>
+      <figure class="bleed">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/plates-1920.webp"
+             srcset="../assets/img/unleash/plates-800.webp 800w, ../assets/img/unleash/plates-1280.webp 1280w, ../assets/img/unleash/plates-1920.webp 1920w, ../assets/img/unleash/plates-2880.webp 2880w"
+             sizes="100vw" width="2880" height="1920"
+             alt="Guests raising cards with the letters C and E to answer the quiz">
+      </figure>
+    </div>
+
+    <!-- Closing -->
+    <section class="wrap case-section" aria-labelledby="closing-title">
+      <div class="content-col">
+        <h2 class="title" id="closing-title">What’s left on the plate.</h2>
+        <p class="body">Acaso believes big changes happen in conversation, among people willing to contribute, disagree and build on each other’s ideas. The morning was designed for that, and it carried on after the coffee: guests were invited to join The HR Insights Club, a community to keep talking.</p>
+      </div>
+    </section>
+
+    <div class="case-section--tight stack">
+      <figure class="bleed">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/talk-1920.webp"
+             srcset="../assets/img/unleash/talk-800.webp 800w, ../assets/img/unleash/talk-1280.webp 1280w, ../assets/img/unleash/talk-1920.webp 1920w, ../assets/img/unleash/talk-2880.webp 2880w"
+             sizes="100vw" width="2880" height="1920"
+             alt="Speakers in front of the audience, with three topic cards on the screen">
+      </figure>
+      <figure class="bleed">
+        <img loading="lazy" decoding="async"
+             src="../assets/img/unleash/crumbs-1920.webp"
+             srcset="../assets/img/unleash/crumbs-800.webp 800w, ../assets/img/unleash/crumbs-1280.webp 1280w, ../assets/img/unleash/crumbs-1920.webp 1920w, ../assets/img/unleash/crumbs-2880.webp 2880w"
+             sizes="100vw" width="2880" height="1923"
+             alt="Plate with crumbs and a bitten macaron next to a card reading “The HR Insights Club”">
+      </figure>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="label">Gustavo Lucena ©2026. All rights reserved.</p>
+      <ul class="socials">
+        <li><a href="https://www.linkedin.com/in/lucenagus/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#linkedin-logo"></use></svg></a></li>
+        <li><a href="https://behance.net/gustavolucena" target="_blank" rel="noopener" aria-label="Behance"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#behance-logo"></use></svg></a></li>
+        <li><a href="https://open.spotify.com/playlist/1Nfb0zGOqC6cnoQ8A3H3sj" target="_blank" rel="noopener" aria-label="Spotify playlist"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#spotify-logo"></use></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

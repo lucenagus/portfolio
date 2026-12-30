@@ -282,16 +282,18 @@ html:active-view-transition .bars { view-transition-name: bars; }
 .project[aria-current="page"] { color: var(--fg); }
 .project:focus-visible { outline-offset: 4px; }
 
-/* Single-colour SVG marks (sprite symbols), optically sized per shape */
+/* Single-colour SVG marks (sprite symbols), sized by visual weight:
+   solid shapes smaller, thin or narrow ones larger */
 .project__icon {
   width: calc(var(--icon) * 0.62);
   height: calc(var(--icon) * 0.62);
   overflow: visible;
   transform-origin: 50% 0;     /* pinned bar: icons grow downwards */
 }
-.project__icon--termoli,
-.project__icon--sprinter { width: calc(var(--icon) * 0.7); height: calc(var(--icon) * 0.7); }
-.project__icon--acaso-employee { width: calc(var(--icon) * 0.74); height: calc(var(--icon) * 0.74); }
+.project__icon--acaso { width: calc(var(--icon) * 0.59); height: calc(var(--icon) * 0.59); }
+.project__icon--sprinter { width: calc(var(--icon) * 0.61); height: calc(var(--icon) * 0.61); }
+.project__icon--termoli { width: calc(var(--icon) * 0.68); height: calc(var(--icon) * 0.68); }
+.project__icon--acaso-employee { width: calc(var(--icon) * 0.71); height: calc(var(--icon) * 0.71); }
 .page-home .project__icon { transform-origin: 50% 100%; } /* centred bar: they pop up */
 
 /* Without the magnifier (touch, keyboard-only, reduced motion) */
@@ -324,6 +326,7 @@ html:active-view-transition .bars { view-transition-name: bars; }
 }
 .bars__label.is-visible { opacity: 1; translate: 0 0; }
 .bars__label:empty { display: none; }
+.bars__lock { display: inline-block; width: 12px; height: 12px; margin-left: 4px; vertical-align: top; } /* project without a page yet */
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -767,16 +770,24 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
   transition: opacity 0.2s;
 }
 .case-intro__meta a:hover { opacity: 0.6; }
-/* Mobile: just the link (place and year are in the overview below) */
-@media (max-width: 809.98px) {
-  .case-intro__meta span { display: none; }
-}
+.case-intro__meta span { padding-top: 5px; } /* the link's border + padding, so both share a baseline */
 
 .case-hero { margin-top: var(--space-block); }
 
 .bleed { width: 100%; }
 .bleed img, .bleed video { width: 100%; height: auto; }
 .bleed + .bleed { margin-top: 0; }
+/* Cover that is the home page's portrait loop, framed the same way (.cover--contain):
+   full height, centred, sides faded into the matching background colour */
+.case-hero--loop { position: relative; aspect-ratio: 7 / 9; overflow: hidden; background: var(--cover-bg); }
+.case-hero--loop video { display: block; width: auto; height: 100%; aspect-ratio: 7 / 9; margin-inline: auto; }
+@media (min-width: 810px) {
+  .case-hero--loop { aspect-ratio: 16 / 9; }
+  .case-hero--loop video {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  }
+}
 
 .pair {
   display: grid;
@@ -786,6 +797,30 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
 .pair > img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 720 / 810; }
 .pair--three > img { aspect-ratio: 4 / 5; }
 .case--acaso-employee .pair { background: #df99ef; }
+.pair--square > img { aspect-ratio: 1; }
+
+/* On phones the black sides are trimmed, so the TV lines up with the page gutter */
+@media (max-width: 809.98px) {
+  .tv > img { width: 100%; height: auto; aspect-ratio: 1.36; object-fit: cover; }
+}
+.case--unleash .pair { background: none; }
+/* Dark backdrop: no light hairline between images whose heights aren't whole pixels */
+.stack { background: #080505; }
+
+/* Unleash: campaign objects on black and on green felt, as a checkerboard.
+   4 × 3; on phones 2 × 6 square cells, where some pairs swap sides to keep it */
+.objects { display: grid; grid-template-columns: 1fr 1fr; background: #080505; }
+.objects img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 809.98px) {
+  /* Croissant (3, 4), dice (5, 6) and martini (11, 12) swap */
+  .objects img:nth-child(4) { order: 1; }
+  .objects img:nth-child(3) { order: 2; }
+  .objects img:nth-child(6) { order: 3; }
+  .objects img:nth-child(5) { order: 4; }
+  .objects img:nth-child(n + 7) { order: 5; }
+  .objects img:nth-child(12) { order: 6; }
+  .objects img:nth-child(11) { order: 7; }
+}
 
 /* Vector artwork centred on a brand colour */
 .art {
@@ -798,6 +833,9 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
 .art img { width: 100%; height: auto; max-width: 560px; }
 .art--yellow { background: #f3df8a; }
 .art--yellow img { width: 72%; }
+.art--ink { background: #050304; }
+.art--pink { background: #d91f7e; }
+.art--pink img { width: 72%; }
 .art--wide { aspect-ratio: auto; padding: clamp(64px, 10vw, 160px) var(--gutter); }
 .art--wide img { max-width: min(760px, 88%); }
 
@@ -859,6 +897,7 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
 }
 .statement__media { position: relative; }
 .statement video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #2b2b2b; border-radius: 12px; }
+.statement--square video { aspect-ratio: 1; background: #000; }
 
 /* Sound on/off over a video */
 .sound-toggle {
@@ -890,10 +929,13 @@ a.row:hover > :last-child { transform: translate(2px, -2px); }
   .case { padding-top: 132px; }
   .pair { grid-template-columns: 1fr 1fr; }
   .pair--three { grid-template-columns: repeat(3, 1fr); }
+  .objects { grid-template-columns: repeat(4, 1fr); }
+  .objects img { aspect-ratio: 3 / 2; }
   .trio { gap: 20px; }
   .value { grid-template-columns: 1fr 1fr; gap: 24px; }
   .statement { grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; }
   .statement__media { width: 100%; max-width: 456px; justify-self: end; }
+  .statement--square .statement__media { max-width: none; }
 }
 
 /* --- Web: 12-column grid, 108px margins at 1440 --- */
@@ -993,7 +1035,8 @@ html.lenis body { height: auto; }
    ========================================================================== */
 @view-transition { navigation: auto; }
 
-.case-hero img { view-transition-name: cover; }
+.case-hero img,
+.case-hero--loop { view-transition-name: cover; }
 
 /* The avatar travels between pages on its own. On About it's the big photo
    until that photo has docked back into the bar. */

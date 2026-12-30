@@ -14,6 +14,8 @@
 const FULL = [800, 1280, 1920, 2880];
 // Half-width / content images.
 const HALF = [640, 1080, 1600, 2160];
+// Small grid images (four in a row).
+const OBJECT = [480, 800, 1200];
 
 export default {
   quality: 84, // WebP lossy quality (82–88 is visually lossless for most work)
@@ -62,11 +64,46 @@ export default {
     { src: 'acaso-employee/bookmark-concrete.png', out: 'acaso-employee/bookmark', widths: FULL },
     { src: 'acaso-employee/pin.png', out: 'acaso-employee/pin', widths: HALF },
     { src: 'acaso-employee/balao.png', out: 'acaso-employee/balloon', widths: HALF },
+
+    // Unleash America Download: slides and posts exported from Figma at 1.5–2x,
+    // photos from the event. object-*, cards-hand, deck-hands and plates are crops of the originals.
+    { src: 'unleash/cover.png', out: 'unleash/cover', widths: [...FULL, 3840] },
+    { src: 'unleash/object-cards-black.png', out: 'unleash/object-cards-black', widths: OBJECT },
+    { src: 'unleash/object-cards-green.png', out: 'unleash/object-cards-green', widths: OBJECT },
+    { src: 'unleash/object-croissant-black.png', out: 'unleash/object-croissant-black', widths: OBJECT },
+    { src: 'unleash/object-croissant-green.png', out: 'unleash/object-croissant-green', widths: OBJECT },
+    { src: 'unleash/object-dice-green.png', out: 'unleash/object-dice-green', widths: OBJECT },
+    { src: 'unleash/object-dice-black.png', out: 'unleash/object-dice-black', widths: OBJECT },
+    { src: 'unleash/object-flipflop-green.png', out: 'unleash/object-flipflop-green', widths: OBJECT },
+    { src: 'unleash/object-flipflop-black.png', out: 'unleash/object-flipflop-black', widths: OBJECT },
+    { src: 'unleash/object-chip-black.png', out: 'unleash/object-chip-black', widths: OBJECT },
+    { src: 'unleash/object-chip-green.png', out: 'unleash/object-chip-green', widths: OBJECT },
+    { src: 'unleash/object-martini-black.png', out: 'unleash/object-martini-black', widths: OBJECT },
+    { src: 'unleash/object-martini-green.png', out: 'unleash/object-martini-green', widths: OBJECT },
+    { src: 'unleash/post-date.png', out: 'unleash/post-date', widths: HALF },
+    { src: 'unleash/post-croissant.png', out: 'unleash/post-croissant', widths: HALF },
+    { src: 'unleash/photo-003.jpg', out: 'unleash/table-card', widths: HALF },
+    { src: 'unleash/photo-013.jpg', out: 'unleash/macarons', widths: FULL },
+    { src: 'unleash/photo-111.jpg', out: 'unleash/badge', widths: HALF },
+    { src: 'unleash/photo-006.jpg', out: 'unleash/deck-table', widths: HALF },
+    { src: 'unleash/photo-010.jpg', out: 'unleash/sticker', widths: [640, 1080, 1600] },
+    { src: 'unleash/photo-001-edit.jpg', out: 'unleash/room', widths: FULL },
+    { src: 'unleash/slide-gamble-v2.png', out: 'unleash/question-card', widths: FULL },
+    { src: 'unleash/deck-hands.jpg', out: 'unleash/deck-hands', widths: HALF },
+    { src: 'unleash/cards-hand.jpg', out: 'unleash/cards-answers', widths: [640, 1080, 1600] },
+    // Rendered from the topics slide; the source is 2048px wide
+    { src: 'unleash/topics-cards/final-a.png', out: 'unleash/topics-cards', widths: [800, 1280, 1920, 2048] },
+    { src: 'unleash/quiz-tv/final.png', out: 'unleash/quiz-tv', widths: FULL },
+    { src: 'unleash/plates.jpg', out: 'unleash/plates', widths: FULL },
+    { src: 'unleash/photo-161.jpg', out: 'unleash/talk', widths: FULL },
+    { src: 'unleash/breadcrumbs.png', out: 'unleash/crumbs', widths: FULL },
   ],
 
   videos: [
     // Full-screen covers (shown much larger than their 700px source): keep more detail
-    { src: 'home/unleash.mp4', out: 'home/unleash', maxWidth: 700, crf: 18 },
+    // (unleash-hd: the 1080p widescreen loop, reframed exactly like the original 700×900
+    // one; also the cover of its case page)
+    { src: 'home/unleash-hd.mp4', out: 'home/unleash', maxWidth: 1016, crf: 20 },
     // Excerpt of the 2:22 film, cut on scene changes. Light denoise (film grain is
     // expensive) and extra bits for the dark scenes, which would band otherwise
     { src: 'home/acaso-o-ponto.mp4', out: 'home/acaso-o-ponto', maxWidth: 1920, crf: 28,
@@ -75,6 +112,7 @@ export default {
     { src: 'termoli/motion-2.mp4', out: 'termoli/motion-2', maxWidth: 720 },
     { src: 'termoli/motion-3.mp4', out: 'termoli/motion-3', maxWidth: 720 },
     { src: 'termoli/vertical.mp4', out: 'termoli/vertical', maxWidth: 720, audio: true }, // has a sound toggle
+    { src: 'unleash/teaser.mp4', out: 'unleash/teaser', maxWidth: 1080, audio: true }, // has a sound toggle
   ],
 
   copy: [

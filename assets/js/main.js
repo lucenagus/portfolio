@@ -318,17 +318,34 @@
 
   /* Leaving a case study: the cover only morphs on the way in (home → case).
      Going back, it just fades out with the rest of the page. */
+  const caseCover = '.case-hero img, .case-hero--loop';
   window.addEventListener('pageswap', (e) => {
     if (!e.viewTransition) return;
-    document.querySelectorAll('.case-hero img').forEach((img) => {
-      img.style.viewTransitionName = 'none';
+    document.querySelectorAll(caseCover).forEach((el) => {
+      el.style.viewTransitionName = 'none';
     });
   });
   // Coming back to this case later (back/forward cache): morph in again
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) document.querySelectorAll('.case-hero img').forEach((img) => {
-      img.style.viewTransitionName = '';
+    if (e.persisted) document.querySelectorAll(caseCover).forEach((el) => {
+      el.style.viewTransitionName = '';
     });
+  });
+
+  /* Home → case with a video cover: hand over the frame on screen and its time,
+     so the loop carries on in the case page (picked up by a script next to it). */
+  window.addEventListener('pageswap', () => {
+    const v = document.querySelector('.cover.is-active video');
+    if (!v || v.readyState < 2) return;
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = v.videoWidth;
+      canvas.height = v.videoHeight;
+      canvas.getContext('2d').drawImage(v, 0, 0);
+      sessionStorage.setItem('cover-loop', JSON.stringify({
+        src: v.src, time: v.currentTime, at: Date.now(), frame: canvas.toDataURL('image/jpeg', 0.85),
+      }));
+    } catch { /* storage blocked or full: the loop just starts over */ }
   });
 
   /* ---------- Projects bar ----------
@@ -351,6 +368,15 @@
     const covers = index('.cover');
     const previews = index('.preview');
     const nameOf = (item) => item.getAttribute('aria-label').replace(/\s*\(coming soon\)$/i, '');
+    const lockIcon = (item) => {
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      const use = document.createElementNS(NS, 'use');
+      svg.setAttribute('class', 'bars__lock');
+      use.setAttribute('href', item.querySelector('use').getAttribute('href').replace(/#.*/, '#lock-simple'));
+      svg.append(use);
+      return svg;
+    };
 
     let active = null;
     let hovering = false;
@@ -422,6 +448,7 @@
         if (label) {
           const appearing = !label.classList.contains('is-visible');
           label.textContent = nameOf(item);
+          if (!item.hasAttribute('href')) label.append(lockIcon(item)); // no page yet
           if (appearing) label.style.transitionProperty = 'opacity, translate'; // appear in place
           placeLabel();
           if (appearing) {
